@@ -1,0 +1,75 @@
+# Example feature / epic / story context (template)
+
+**Replace `XXX` in the filename with your issue key** (for example `rhidp-567.txt`). Store this template under **`.cursor/context/`** or under an out-of-repo **`context/`** folder; **@**-mention the path when it is outside `.cursor/`. Feature-oriented rules (`rhdh-feature-architect.mdc`, `rhdh-expert-reviewer.mdc`) compare implementation against that material—whether it lives in `.cursor/context/` or elsewhere.
+
+Plans and reviews go under sibling **`plans/`** (e.g. **`.cursor/plans/`** or **`<agent-root>/plans/`** next to your **`context/`**). See `rhdh-global-culture.mdc`.
+
+---
+
+## Portfolio / program (optional)
+
+| Field | Value |
+|--------|--------|
+| **Epic key** | RHIDP-XXX |
+| **Epic title** | Foo plugin: batch item API |
+| **Story key** | RHIDP-XXX-S1 (if you split stories) |
+| **Story title** | Add `POST /v1/items/batch` with size limits |
+
+## Problem statement
+
+Integrations need to create multiple foo items in one round trip. Today clients send N sequential requests, which increases latency and load. We want a **single authenticated** endpoint that accepts a bounded batch and returns per-item results.
+
+## Goals
+
+- Add `POST /api/foo-backend/v1/items/batch` (path illustrative—match your plugin’s mount point).
+- Enforce **max batch size** from config (`foo.backend.maxBatchSize`, default documented in `config.d.ts`).
+- Return **207 Multi-Status** or a documented JSON shape with per-item success/failure (pick one approach and document it in the plan).
+- Use `@backstage/errors` for client errors; never leak internal exception strings.
+
+## Non-goals
+
+- No new database tables unless a follow-up story is filed.
+- No frontend work in this story.
+- No support for unbounded streaming payloads.
+
+## Security & permissions
+
+- Endpoint must require the same permission model as single-item create (e.g. `foo.item.create`—replace with your real permission name).
+- Validate **identity** is present; reject anonymous calls consistently with existing routes.
+- Do not log request bodies at **info** if they may contain user-supplied sensitive fields.
+
+## Acceptance criteria
+
+1. OpenAPI / router registers the new route under the existing plugin HTTP service.
+2. Requests over `maxBatchSize` receive **400** with a clear error code/message.
+3. Partial failure behavior is defined and covered by tests (document the chosen semantics).
+4. `config.d.ts` documents `maxBatchSize` with sensible default.
+5. Unit or integration tests use `mockServices` / `startTestBackend` patterns consistent with the repo.
+6. Changeset references **RHIDP-XXX** (or your real key) in the summary or body.
+
+## Technical notes (for discovery)
+
+- **Likely touch points:** `src/plugin.ts` or `src/module.ts`, `src/service/router.ts`, possibly `src/schema/` or validators.
+- **Patterns to reuse:** Existing `POST .../items` handler, shared validation helpers, logger injection.
+- **Extension point check:** If this grows provider-specific branches, call out in `PLAN-[TASK-ID].md` whether a module split is justified.
+
+## Dependencies / sequencing
+
+- Depends on: (none / link RHIDP-YYY).
+- Blocks: (none / link RHIDP-ZZZ).
+
+## Open questions
+
+- Should batch default to **all-or-nothing** transaction semantics, or **best-effort** per item? (Product to confirm.)
+- Exact HTTP status for partial success: align with API guidelines before implementation.
+
+## References
+
+- Design doc: (Confluence link—no credentials).
+
+## Notes for the agent (Feature Architect workflow)
+
+- After each **phase** (or when stopping), update **`### Session handoff`** in **`plans/PLAN-*.md`** (`rhdh-global-culture.mdc` §6).
+- If the gap is **upstream** (Backstage core or another package), add **`### Upstream vs local`** and get user direction before editing outside the scoped plugin(s).
+- Optional: **`plans/PR-DESCRIPTION-[TASK-ID].md`** with paste-ready PR title/body for **you** to use when opening the PR manually (`rhdh-global-culture.mdc` §6).
+

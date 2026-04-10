@@ -1,0 +1,79 @@
+# Example bug context (template)
+
+**Replace `XXX` in the filename with your issue key** (for example `rhdhbugs-1234.txt`) so plans and chat stay aligned with a single ticket. You can keep this file under **`.cursor/context/`** or under any other **`context/`** directory outside the repo; if it is not under `.cursor/`, **@**-mention it in chat. Rules such as `rhdh-bug-detective.mdc` load bug material from there or from **@**-mentioned paths.
+
+Agents write **`INVESTIGATION-[TASK-ID].md`** and related scratch under a sibling **`plans/`** directory (e.g. **`.cursor/plans/`** next to **`.cursor/context/`**, or **`<agent-root>/plans/`** next to **`<agent-root>/context/`**). See `rhdh-global-culture.mdc`.
+
+---
+
+## Issue metadata
+
+| Field | Value |
+|--------|--------|
+| **Key** | RHDHBUGS-XXX |
+| **Type** | Bug |
+| **Priority** | Major |
+| **Component** | `plugin-foo-backend` (example) |
+| **Affects version** | RHDH / Backstage app `1.x.y` (replace) |
+| **Reporter** | (name) |
+| **Assignee** | (name) |
+
+## Summary
+
+POST `/api/foo-backend/v1/items` returns `500` when the request body omits optional field `metadata`; callers expect `400` with a validation error from `@backstage/errors`.
+
+## Environment
+
+- **Deployment:** Local `yarn start` in backstage repo; same behavior in shared dev cluster.
+- **Plugin package:** `@internal/plugin-foo-backend`
+- **Relevant config keys:** `foo.backend.baseUrl`, `foo.backend.maxBatchSize` (no secret values pasted here—use placeholders in docs: `<BASE_URL>`).
+
+## Steps to reproduce
+
+1. Start the backend with the foo plugin enabled.
+2. Obtain a valid user session (normal login flow).
+3. `curl` (conceptual—use your real host and auth mechanism):
+
+   ```http
+   POST /api/foo-backend/v1/items HTTP/1.1
+   Content-Type: application/json
+
+   {"title":"example"}
+   ```
+
+   Omit `metadata` entirely.
+
+## Expected behavior
+
+- HTTP **400** with a structured error body (Backstage error format).
+- Log line at **info** or **warn** with request id; **no** stack trace at error level for validation failures.
+
+## Actual behavior
+
+- HTTP **500**.
+- Log shows an uncaught exception originating from handler code that assumes `metadata` is always defined.
+
+## Suspected area (optional, from reporter)
+
+- File hint: `plugins/foo-backend/src/service/router.ts` (example path)—handler for `POST .../items`.
+- Possible missing nullish coalescing or schema validation before business logic.
+
+## Scope / out of scope
+
+- **In scope:** Request validation and error mapping for this route.
+- **Out of scope:** UI changes, unrelated routes, database migrations.
+
+## Attachments / links
+
+- Screenshot or HAR: (link to internal ticket attachment—do not paste tokens).
+- Related PRs: (none yet).
+
+## Notes for the agent (Bug Detective workflow)
+
+- Prefer a **failing test first** (`*.test.ts` / `*.spec.ts`) that asserts `400` + error shape.
+- Confirm whether **permission** or **identity** middleware could affect the code path before blaming validation only.
+- After fix: run typecheck and targeted tests using scripts from this repo’s `package.json` (see `rhdh-global-culture.mdc` §5 and `rhdh-bug-detective.mdc`).
+- Run **api-reports** / **knip** (and **openapi** if the plugin defines it and the API surface changed) **once** at the end; large or stale report diffs are for the **human** to triage (same PR, follow-up, or defer).
+- **Changeset** text should be **user-facing**; put internal issue keys in the **PR**, not in the published changelog body.
+- If work pauses or root cause may be **outside this plugin**, use **`### Session handoff`** and **`### Upstream vs local`** in **`plans/INVESTIGATION-*.md`** (`rhdh-global-culture.mdc` §6).
+- Optional: **`plans/PR-DESCRIPTION-[TASK-ID].md`** for paste-ready PR text when **you** open the PR (`rhdh-global-culture.mdc` §6).
