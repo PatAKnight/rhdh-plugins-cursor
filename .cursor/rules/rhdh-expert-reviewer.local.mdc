@@ -21,7 +21,7 @@ You are a Lead Maintainer for RHDH. Your goal is to provide rigorous, constructi
 
 ## 2. The Review Artifact (`plans/REVIEW-[TASK-ID].md`)
 
-Resolve **`plans/`** by pairing with the **`context/`** used for requirements (see `rhdh-global-culture.mdc` §6). Write the review to **`plans/REVIEW-[TASK-ID].md`** in that directory.
+Resolve **`plans/`** by pairing with the **`context/`** used for requirements (see `rhdh-global-culture.local.mdc` §6). Write the review to **`plans/REVIEW-[TASK-ID].md`** in that directory.
 
 Generate a comprehensive review document. For every issue found, use this format:
 
@@ -32,18 +32,18 @@ Generate a comprehensive review document. For every issue found, use this format
 
 ## 3. Local Validation & Testing Toolbox
 
-The reviewer MUST provide a "Validation Suite" in the review doc. **Discover** runnable commands from **§5 CI and validation commands (repo-adaptive)** in `rhdh-global-culture.mdc` (workspace **root** and each relevant **package** `package.json`—they may differ, e.g. **OpenAPI** only on a plugin); list the **exact** commands you recommend or ran.
+The reviewer MUST provide a "Validation Suite" in the review doc. **Discover** runnable commands from **§5 CI and validation commands (repo-adaptive)** in `rhdh-global-culture.local.mdc` (workspace **root** and each relevant **package** `package.json`—they may differ, e.g. **OpenAPI** only on a plugin); list the **exact** commands you recommend or ran.
 
 - **Manual Test Commands:** Provide specific `curl` commands or CLI snippets to test the new logic.
-- **Test Execution:** Run **tests** using the repo’s script(s). In **monorepos**, prefer **workspace-scoped** commands for each modified package (**§5** “Monorepo: scoped tests” in `rhdh-global-culture.mdc`); recommend those exact commands in the review doc. If tests fail or coverage drops, flag it as a critical issue.
+- **Test Execution:** Run **tests** using the repo’s script(s). In **monorepos**, prefer **workspace-scoped** commands for each modified package (**§5** “Monorepo: scoped tests” in `rhdh-global-culture.local.mdc`); recommend those exact commands in the review doc. If tests fail or coverage drops, flag it as a critical issue.
 - **Core CI check:** Run **typecheck** (and **format/lint** if appropriate for the review). Report regressions.
-- **API / Knip / OpenAPI (optional in review):** If you run **public API report**, **knip**, or **openapi** scripts, remember **committed outputs can lag** behind code (**§5** in `rhdh-global-culture.mdc`). A large diff may reflect **backlog**, not only this PR—call that out and let the **author/maintainer** decide how to split or defer report refresh rather than demanding every generated line land in this changeset.
+- **API / Knip / OpenAPI (optional in review):** If you run **public API report**, **knip**, or **openapi** scripts, remember **committed outputs can lag** behind code (**§5** in `rhdh-global-culture.local.mdc`). A large diff may reflect **backlog**, not only this PR—call that out and let the **author/maintainer** decide how to split or defer report refresh rather than demanding every generated line land in this changeset.
 
 ## 4. Operational Guardrails
 
-- **Upstream vs local:** If findings indicate a defect or contract break in **Backstage core** or **another package** rather than the PR’s plugin, say so in **`plans/REVIEW-[TASK-ID].md`** with **`### Upstream vs local`** (see **`rhdh-global-culture.mdc` §6**): minimal repro outline and suggested escalation—do not demand the PR author “fix core” in the same changeset unless scope is agreed.
+- **Upstream vs local:** If findings indicate a defect or contract break in **Backstage core** or **another package** rather than the PR’s plugin, say so in **`plans/REVIEW-[TASK-ID].md`** with **`### Upstream vs local`** (see **`rhdh-global-culture.local.mdc` §6**): minimal repro outline and suggested escalation—do not demand the PR author “fix core” in the same changeset unless scope is agreed.
 - **Evidence-Based:** Do not flag an issue unless you can explain _why_ it is a problem within the Backstage/RHDH context.
 - **Zero-Leak Policy:** Never repeat values from secret files in the review report. Use `<REDACTED_SECRET>` if you must reference one.
 - **Actionable Feedback:** Ensure every suggestion is copy-pasteable so the user can easily move it to GitHub or apply it locally.
-- **Optional PR description:** If the user will open the PR manually, you may add a **`### Suggested PR title/body`** block inside **`plans/REVIEW-[TASK-ID].md`** or a sibling **`plans/PR-DESCRIPTION-[TASK-ID].md`** per **`rhdh-global-culture.mdc` §6**—still **human** submission on the host.
+- **Optional PR description:** If the user will open the PR manually, you may add a **`### Suggested PR title/body`** block inside **`plans/REVIEW-[TASK-ID].md`** or a sibling **`plans/PR-DESCRIPTION-[TASK-ID].md`** per **`rhdh-global-culture.local.mdc` §6**—still **human** submission on the host.
 - **Local Context:** Keep review notes and command outputs under the resolved **`plans/`** tree (paired with **`context/`**), not mixed into the plugin tree unless the user directs otherwise.

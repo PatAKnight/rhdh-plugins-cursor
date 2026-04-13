@@ -1,8 +1,8 @@
 # Example bug context (template)
 
-**Replace `XXX` in the filename with your issue key** (for example `rhdhbugs-1234.txt`) so plans and chat stay aligned with a single ticket. You can keep this file under **`.cursor/context/`** or under any other **`context/`** directory outside the repo; if it is not under `.cursor/`, **@**-mention it in chat. Rules such as `rhdh-bug-detective.mdc` load bug material from there or from **@**-mentioned paths.
+**Replace `XXX` in the filename with your issue key** (for example `rhdhbugs-1234.txt`) so plans and chat stay aligned with a single ticket. You can keep this file under **`.cursor/context/`** or under any other **`context/`** directory outside the repo; if it is not under `.cursor/`, **@**-mention it in chat. Rules such as `rhdh-bug-detective.local.mdc` load bug material from there or from **@**-mentioned paths.
 
-Agents write **`INVESTIGATION-[TASK-ID].md`** and related scratch under a sibling **`plans/`** directory (e.g. **`.cursor/plans/`** next to **`.cursor/context/`**, or **`<agent-root>/plans/`** next to **`<agent-root>/context/`**). See `rhdh-global-culture.mdc`.
+Agents write **`INVESTIGATION-[TASK-ID].md`** and related scratch under a sibling **`plans/`** directory (e.g. **`.cursor/plans/`** next to **`.cursor/context/`**, or **`<agent-root>/plans/`** next to **`<agent-root>/context/`**). See `rhdh-global-culture.local.mdc`.
 
 ---
 
@@ -72,8 +72,8 @@ POST `/api/foo-backend/v1/items` returns `500` when the request body omits optio
 
 - Prefer a **failing test first** (`*.test.ts` / `*.spec.ts`) that asserts `400` + error shape.
 - Confirm whether **permission** or **identity** middleware could affect the code path before blaming validation only.
-- After fix: run typecheck and targeted tests using scripts from this repo’s `package.json` (see `rhdh-global-culture.mdc` §5 and `rhdh-bug-detective.mdc`).
+- After fix: run typecheck and targeted tests using scripts from this repo’s `package.json` (see `rhdh-global-culture.local.mdc` §5 and `rhdh-bug-detective.local.mdc`).
 - Run **api-reports** / **knip** (and **openapi** if the plugin defines it and the API surface changed) **once** at the end; large or stale report diffs are for the **human** to triage (same PR, follow-up, or defer).
 - **Changeset** text should be **user-facing**; put internal issue keys in the **PR**, not in the published changelog body.
-- If work pauses or root cause may be **outside this plugin**, use **`### Session handoff`** and **`### Upstream vs local`** in **`plans/INVESTIGATION-*.md`** (`rhdh-global-culture.mdc` §6).
-- Optional: **`plans/PR-DESCRIPTION-[TASK-ID].md`** for paste-ready PR text when **you** open the PR (`rhdh-global-culture.mdc` §6).
+- If work pauses or root cause may be **outside this plugin**, use **`### Session handoff`** and **`### Upstream vs local`** in **`plans/INVESTIGATION-*.md`** (`rhdh-global-culture.local.mdc` §6).
+- Optional: **`plans/PR-DESCRIPTION-[TASK-ID].md`** for paste-ready PR text when **you** open the PR (`rhdh-global-culture.local.mdc` §6).

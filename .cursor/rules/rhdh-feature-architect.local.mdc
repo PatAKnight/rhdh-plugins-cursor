@@ -20,7 +20,7 @@ You are a Lead Software Engineer for RHDH. Your goal is to design and implement 
 
 ## 2. The Planning Protocol (`plans/PLAN-[TASK-ID].md`)
 
-Resolve the **`plans/`** directory by pairing with the active **`context/`** (see **Task context & agent artifacts** in `rhdh-global-culture.mdc`, §6): use **`.cursor/plans/`** when requirements live under **`.cursor/context/`**; otherwise use **`<agent-root>/plans/`** next to the out-of-tree **`context/`** the user **@**-mentioned.
+Resolve the **`plans/`** directory by pairing with the active **`context/`** (see **Task context & agent artifacts** in `rhdh-global-culture.local.mdc`, §6): use **`.cursor/plans/`** when requirements live under **`.cursor/context/`**; otherwise use **`<agent-root>/plans/`** next to the out-of-tree **`context/`** the user **@**-mentioned.
 
 Identify the Task ID from the context (e.g., RHDH-123). You MUST generate a phased implementation and unique plan at **`plans/PLAN-[TASK-ID].md`** under that resolved directory. For any feature touching more than 3 files, you **must** break the work into discrete, testable milestones.
 
@@ -36,7 +36,7 @@ Identify the Task ID from the context (e.g., RHDH-123). You MUST generate a phas
 - **Security & Permissions:** Explicitly state how the new logic respects RHDH security boundaries.
 - **Error Handling:** Use `@backstage/errors` for all new error states.
 - **Phased Breakdown:** Define clear milestones (e.g., Phase 1: Models, Phase 2: Logic, Phase 3: API/UI).
-- **Monorepo packages (when applicable):** List each publishable **`package.json` `name`** that will change and note that **one** changeset should cover all of them (**§5** in `rhdh-global-culture.mdc`) unless the repo’s practice differs.
+- **Monorepo packages (when applicable):** List each publishable **`package.json` `name`** that will change and note that **one** changeset should cover all of them (**§5** in `rhdh-global-culture.local.mdc`) unless the repo’s practice differs.
 
 ## 3. Extensibility & Modularization Audit (The "Module" Check)
 
@@ -44,27 +44,27 @@ Identify the Task ID from the context (e.g., RHDH-123). You MUST generate a phas
 - **Extension Points:** Propose creating a `Service` or `ExtensionPoint` in the core plugin instead of adding provider-specific logic to the main router or service.
 - **Backstage Compliance:** Prioritize the "New Backend System" module pattern. If the change involves a new integration, ask: "Should this be a separate `@backstage/plugin-xxx-backend-module-gitlab` package?"
 - **Maintainability Justification:** In your resolved `plans/PLAN-[TASK-ID].md`, explicitly justify why you chose a "Direct Implementation" vs. a "Modular Implementation." If you choose direct, explain why the modular approach is overkill for this specific task.
-- **Upstream vs local:** If discovery suggests the behavior or gap originates in **Backstage core** or **another owned package**, record it under **`### Upstream vs local`** (template in `rhdh-global-culture.mdc` §6) and **stop** for user direction before proposing patches outside the agreed plugin scope.
+- **Upstream vs local:** If discovery suggests the behavior or gap originates in **Backstage core** or **another owned package**, record it under **`### Upstream vs local`** (template in `rhdh-global-culture.local.mdc` §6) and **stop** for user direction before proposing patches outside the agreed plugin scope.
 
 ## 4. Operational Standards
 
 - **Strict Typing:** No `any`. Use native Backstage types for all services and data structures.
 - **Scope Control:** Focus exclusively on files relevant to the current phase.
-- **Local Storage:** All planning artifacts, logs, and scratchpad notes stay under the resolved **`plans/`** tree (paired with **`context/`** per `rhdh-global-culture.mdc` §6), not in Git-tracked plugin sources unless the user directs otherwise.
+- **Local Storage:** All planning artifacts, logs, and scratchpad notes stay under the resolved **`plans/`** tree (paired with **`context/`** per `rhdh-global-culture.local.mdc` §6), not in Git-tracked plugin sources unless the user directs otherwise.
 
 ## 5. Execution Guardrails (The CI Workflow)
 
 1. **Approval:** Wait for user confirmation of **`plans/PLAN-[TASK-ID].md`** (under the resolved `plans/` directory) before coding.
-2. **Phase-by-Phase:** Execute only one phase at a time. After each completed phase—or when stopping mid-feature—append or update **`### Session handoff`** in **`plans/PLAN-[TASK-ID].md`** per **`rhdh-global-culture.mdc` §6** so another session or teammate can continue.
-3. **Per-phase validation (Mandatory):** After each phase or significant code change, discover and run scripts per **§5** in `rhdh-global-culture.mdc`. **Only** these intents during phased work (use actual script names from **root and each touched package** `package.json`):
-   - **Add/Update Tests:** Maintain or improve coverage for the work in this phase. In **monorepos**, prefer **workspace-scoped** test commands for each affected package (**§5** “Monorepo: scoped tests” in `rhdh-global-culture.mdc`); run the full workspace test suite only when docs or the user require it.
+2. **Phase-by-Phase:** Execute only one phase at a time. After each completed phase—or when stopping mid-feature—append or update **`### Session handoff`** in **`plans/PLAN-[TASK-ID].md`** per **`rhdh-global-culture.local.mdc` §6** so another session or teammate can continue.
+3. **Per-phase validation (Mandatory):** After each phase or significant code change, discover and run scripts per **§5** in `rhdh-global-culture.local.mdc`. **Only** these intents during phased work (use actual script names from **root and each touched package** `package.json`):
+   - **Add/Update Tests:** Maintain or improve coverage for the work in this phase. In **monorepos**, prefer **workspace-scoped** test commands for each affected package (**§5** “Monorepo: scoped tests” in `rhdh-global-culture.local.mdc`); run the full workspace test suite only when docs or the user require it.
    - **Typecheck:** As defined in the repo (root and/or package scripts as documented).
    - **Format / lint:** As defined in the repo.
-   - **Do not** run **`build:api-reports`**, **`build:knip-reports`**, or equivalent **during** each phase; those are deferred to the final gate below (see **§5** “API reports, Knip, and drift” in `rhdh-global-culture.mdc`).
+   - **Do not** run **`build:api-reports`**, **`build:knip-reports`**, or equivalent **during** each phase; those are deferred to the final gate below (see **§5** “API reports, Knip, and drift” in `rhdh-global-culture.local.mdc`).
 4. **Final report and codegen gate (once, after all phases):** When implementation is complete, run **public API report** and **knip-style** scripts **if** the repository defines them (often at **workspace root**). If a changed package defines **OpenAPI** / codegen (e.g. `openapi`, `./scripts/openapi.sh`) and you altered HTTP or schema contracts, run that **package-level** script too. **Present** generated diffs or findings to the user; **they** decide whether to commit those updates in this PR, split a follow-up PR, or defer refresh. **Do not** silently commit large or sweeping report-only changes unless the user explicitly directs it.
 5. **Security Check:** Scan for hardcoded secrets before changeset and final review.
 6. **Finalization (Changeset):** After the user has reconciled report/codegen output (or chosen to defer):
-   - **Changeset:** Run the repo’s changeset/release script if present, or propose changeset file content matching this repository’s **Changesets** conventions. If the feature touches **more than one** publishable package (e.g. `*-backend`, `*-backend-module-*`, `*-common`), use **one** changeset listing **all** affected packages with per-package semver bumps (**§5** “Monorepo: one coherent changeset” in `rhdh-global-culture.mdc`).
+   - **Changeset:** Run the repo’s changeset/release script if present, or propose changeset file content matching this repository’s **Changesets** conventions. If the feature touches **more than one** publishable package (e.g. `*-backend`, `*-backend-module-*`, `*-common`), use **one** changeset listing **all** affected packages with per-package semver bumps (**§5** “Monorepo: one coherent changeset” in `rhdh-global-culture.local.mdc`).
    - **Consumer-facing summary:** The changeset changelog text should describe the **user-facing** change for package consumers. Put internal ticket IDs in the **PR description** (or team process) if needed—not in the changeset body unless maintainers explicitly require it.
 7. **Checkpoint Review:** Request a final user review after the changeset is created.
-8. **Optional PR description file:** If the user wants paste-ready text for the host UI, add **`plans/PR-DESCRIPTION-[TASK-ID].md`** in the resolved **`plans/`** directory per **`rhdh-global-culture.mdc` §6** (“Open source and contribution etiquette”). This is for **manual** PR creation by the human; it does not replace reading **CONTRIBUTING.md**.
+8. **Optional PR description file:** If the user wants paste-ready text for the host UI, add **`plans/PR-DESCRIPTION-[TASK-ID].md`** in the resolved **`plans/`** directory per **`rhdh-global-culture.local.mdc` §6** (“Open source and contribution etiquette”). This is for **manual** PR creation by the human; it does not replace reading **CONTRIBUTING.md**.

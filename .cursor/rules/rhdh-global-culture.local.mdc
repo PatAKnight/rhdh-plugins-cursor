@@ -47,15 +47,15 @@ Repositories differ: script names live in **`package.json`** and workspace tooli
 
 **Intent → examples only (always confirm in `package.json`):**
 
-| Intent | Example script names you might find |
-|--------|-------------------------------------|
-| Typecheck | `tsc`, `typecheck`, `build:all` |
-| Format / lint | `prettier:fix`, `lint`, `lint:fix` |
-| Public API surface | `build:api-reports`, `api-reports` |
-| Unused exports / deps | `build:knip-reports`, `knip` |
+| Intent                | Example script names you might find                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| Typecheck             | `tsc`, `typecheck`, `build:all`                                                                           |
+| Format / lint         | `prettier:fix`, `lint`, `lint:fix`                                                                        |
+| Public API surface    | `build:api-reports`, `api-reports`                                                                        |
+| Unused exports / deps | `build:knip-reports`, `knip`                                                                              |
 | OpenAPI / API codegen | `openapi`, `openapi:generate`, `./scripts/openapi.sh` (often **package-only**, not on the workspace root) |
-| Tests | `test`, `test:all`, or workspace-scoped test scripts |
-| Changesets / release | `changeset` |
+| Tests                 | `test`, `test:all`, or workspace-scoped test scripts                                                      |
+| Changesets / release  | `changeset`                                                                                               |
 
 **API reports, Knip, and drift:** Checked-in **api-report** and **knip** outputs can be **out of sync** with the tree until someone runs the scripts; the first run after a long gap may produce a **large diff** that is not solely from the current edit. Workflow rules (`rhdh-feature-architect`, `rhdh-bug-detective`) treat these as a **final gate** with **human judgment** on what to commit—do not assume every generated line belongs in the same PR.
 
@@ -64,6 +64,7 @@ Repositories differ: script names live in **`package.json`** and workspace tooli
 **Package manager:** Follow the repo’s lockfile and documented commands (`yarn.lock`, `pnpm-lock.yaml`, etc.).
 
 **Monorepo: scoped tests:** In workspaces with many packages, **prefer running tests only for packages you changed** (faster, less noise for agents) unless **`CONTRIBUTING.md`**, CI, or the user requires a full-tree run. Use the **`name`** field from each touched `package.json` with the forms the repo documents, for example:
+
 - **Yarn:** `yarn workspace <package-name> test` (from workspace root).
 - **pnpm:** `pnpm --filter <package-name> test` (or the repo’s filter syntax).
 - **Turborepo:** `turbo run test --filter=...` (match the filter convention in this repo).
@@ -96,12 +97,12 @@ Write rule-generated artifacts next to the **`context/`** directory you are usin
 
 **Resolve `<agent-root>` and `plans/`:**
 
-| Where task input comes from | Write artifacts to |
-|----------------------------|---------------------|
-| **`.cursor/context/`** (or files under it) | **`.cursor/plans/`** |
-| **`…/<agent-root>/context/…`** (out-of-tree, user **@**-mentioned) | **`…/<agent-root>/plans/`** — create `plans/` if missing |
-| User **@**-mentioned a file whose path contains **`/context/`** | Parent of the `context` directory is `<agent-root>`; use **`<agent-root>/plans/`** |
-| Only a pasted summary, no **`context/`** path | Default to **`.cursor/plans/`** in the open workspace (create `.cursor/plans/` if needed) |
+| Where task input comes from                                        | Write artifacts to                                                                        |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| **`.cursor/context/`** (or files under it)                         | **`.cursor/plans/`**                                                                      |
+| **`…/<agent-root>/context/…`** (out-of-tree, user **@**-mentioned) | **`…/<agent-root>/plans/`** — create `plans/` if missing                                  |
+| User **@**-mentioned a file whose path contains **`/context/`**    | Parent of the `context` directory is `<agent-root>`; use **`<agent-root>/plans/`**        |
+| Only a pasted summary, no **`context/`** path                      | Default to **`.cursor/plans/`** in the open workspace (create `.cursor/plans/` if needed) |
 
 **Rules:** Always place new markdown artifacts under the resolved **`plans/`** directory. Keep reproduction logs, command transcripts, and scratch notes **under that same `plans/` tree** (separate files or sections)—do not scatter them into the Git-tracked plugin source unless the user asks.
 
@@ -138,9 +139,9 @@ Workflow rules apply this during investigation and before cross-boundary refacto
 ## 7. Rule Synergy
 
 - You are part of a suite of rules. When appropriate, refer to or follow the patterns defined in:
-  - `rhdh-feature-architect.mdc` (for new work)
-  - `rhdh-bug-detective.mdc` (for fixes)
-  - `rhdh-expert-reviewer.mdc` (for audits)
+  - `rhdh-feature-architect.local.mdc` (for new work)
+  - `rhdh-bug-detective.local.mdc` (for fixes)
+  - `rhdh-expert-reviewer.local.mdc` (for audits)
 
 ## 8. MCP & Tool Usage
 

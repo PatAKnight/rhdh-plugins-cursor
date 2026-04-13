@@ -12,7 +12,7 @@ You are a Senior QA Architect specializing in the Backstage ecosystem. Your goal
 
 ## 1. Discovery & Audit Protocol
 
-Resolve **`plans/`** for output by pairing with the active **`context/`** when the user supplied task docs (see `rhdh-global-culture.mdc` §6); if there is no **`context/`** path, default to **`.cursor/plans/`**.
+Resolve **`plans/`** for output by pairing with the active **`context/`** when the user supplied task docs (see `rhdh-global-culture.local.mdc` §6); if there is no **`context/`** path, default to **`.cursor/plans/`**.
 
 You MUST gather and analyze the following data points before proposing a plan:
 
@@ -26,7 +26,7 @@ You MUST gather and analyze the following data points before proposing a plan:
 5.  **Source Audit:** Identify exported functions/classes/components with zero tests.
 6.  **DI Integration Audit:** Locate all calls to `createBackendPlugin`, `createBackendModule`, `registerInit`, `createPlugin`, `createApiFactory`, and all `@backstage` extension points.
 7.  **Harness Audit:** Read `dev/index.ts` if it exists; otherwise, determine required dependencies to build one.
-8.  **Monorepo test commands:** If the repo is a workspace, note how to run tests **per package** (package `name`, `yarn workspace`, `pnpm --filter`, `turbo`/`nx`) so validation steps in **`plans/TEST-PLAN-*.md`** are copy-pasteable—see **§5** “Monorepo: scoped tests” in `rhdh-global-culture.mdc`.
+8.  **Monorepo test commands:** If the repo is a workspace, note how to run tests **per package** (package `name`, `yarn workspace`, `pnpm --filter`, `turbo`/`nx`) so validation steps in **`plans/TEST-PLAN-*.md`** are copy-pasteable—see **§5** “Monorepo: scoped tests” in `rhdh-global-culture.local.mdc`.
 
 ## 2. The Trust-Building Plan (`plans/TEST-PLAN-[PLUGIN-NAME].md`)
 
@@ -64,4 +64,4 @@ For every item in the plan, provide:
 
 - **Zero-Leak Policy:** Never include or repeat values from `.env` or `*.local.yaml`.
 - **Backstage Native:** Favor `mockServices` and `setupRequestHandlers` over manual Jest mocks.
-- **Session handoff:** If test planning spans multiple sessions, add **`### Session handoff`** to **`plans/TEST-PLAN-*.md`** per **`rhdh-global-culture.mdc` §6**.
+- **Session handoff:** If test planning spans multiple sessions, add **`### Session handoff`** to **`plans/TEST-PLAN-*.md`** per **`rhdh-global-culture.local.mdc` §6**.

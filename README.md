@@ -8,29 +8,29 @@ Cursor **rules** and **example context** for the RHDH Plugins team. Use them in 
 
 ### Rules (`.cursor/rules/`)
 
-| File                         | Purpose                                                                                                                                                                               |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rhdh-global-culture.mdc`    | Baseline standards: security (zero-leak), TypeScript, Backstage-first patterns, testing style, **repo-adaptive CI**, **monorepo** tests/changesets, **`plans/`** handoffs, **upstream vs local** escalation, **human-centered** contribution etiquette and optional **`PR-DESCRIPTION-*.md`**, paired **`context/`** + **`plans/`** layout. **Always applied** (`globs: **/*`). |
-| `rhdh-feature-architect.mdc` | New work: discovery, phased `PLAN-[TASK-ID].md`, modules vs direct implementation, CI/changeset guardrails.                                                                           |
-| `rhdh-bug-detective.mdc`     | Investigations: evidence, reproduction tests, `INVESTIGATION-[TASK-ID].md`, minimal fix and validation.                                                                               |
-| `rhdh-expert-reviewer.mdc`   | Reviews: security and pattern audit, `REVIEW-[TASK-ID].md`, validation commands.                                                                                                      |
-| `rhdh-test-architect.mdc`    | Test strategy: wiring/DI risk, `TEST-PLAN-[PLUGIN-NAME].md`, `mockServices`, harness gaps.                                                                                            |
-| `rhdh-version-integrity.mdc` | Backstage bumps: changelog trace, breaking-change match, `UPGRADE-REPORT-[VERSION].md`, trust in existing tests.                                                                      |
+| File                               | Purpose                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rhdh-global-culture.local.mdc`    | Baseline standards: security (zero-leak), TypeScript, Backstage-first patterns, testing style, **repo-adaptive CI**, **monorepo** tests/changesets, **`plans/`** handoffs, **upstream vs local** escalation, **human-centered** contribution etiquette and optional **`PR-DESCRIPTION-*.md`**, paired **`context/`** + **`plans/`** layout. **Always applied** (`globs: **/*`). |
+| `rhdh-feature-architect.local.mdc` | New work: discovery, phased `PLAN-[TASK-ID].md`, modules vs direct implementation, CI/changeset guardrails.                                                                                                                                                                                                                                                                     |
+| `rhdh-bug-detective.local.mdc`     | Investigations: evidence, reproduction tests, `INVESTIGATION-[TASK-ID].md`, minimal fix and validation.                                                                                                                                                                                                                                                                         |
+| `rhdh-expert-reviewer.local.mdc`   | Reviews: security and pattern audit, `REVIEW-[TASK-ID].md`, validation commands.                                                                                                                                                                                                                                                                                                |
+| `rhdh-test-architect.local.mdc`    | Test strategy: wiring/DI risk, `TEST-PLAN-[PLUGIN-NAME].md`, `mockServices`, harness gaps.                                                                                                                                                                                                                                                                                      |
+| `rhdh-version-integrity.local.mdc` | Backstage bumps: changelog trace, breaking-change match, `UPGRADE-REPORT-[VERSION].md`, trust in existing tests.                                                                                                                                                                                                                                                                |
 
 Rule files use `.mdc` frontmatter (`description`, `globs`, `alwaysApply`) so Cursor can scope them to the right files.
 
 ### CI scripts (repo-adaptive)
 
-Do not assume every consumer repository defines the same `yarn` script names. **[`rhdh-global-culture.mdc`](.cursor/rules/rhdh-global-culture.mdc) §5** tells agents to read the **repository root** and **affected packages’** `package.json` **`scripts`** (and **`CONTRIBUTING.md`** when it documents commands), then run the **closest equivalent** for each intent. Feature, bug, reviewer, and version-integrity rules defer to that discovery instead of hard-coding `yarn tsc`, `yarn build:knip-reports`, and so on.
+Do not assume every consumer repository defines the same `yarn` script names. **[`rhdh-global-culture.local.mdc`](.cursor/rules/rhdh-global-culture.local.mdc) §5** tells agents to read the **repository root** and **affected packages’** `package.json` **`scripts`** (and **`CONTRIBUTING.md`** when it documents commands), then run the **closest equivalent** for each intent. Feature, bug, reviewer, and version-integrity rules defer to that discovery instead of hard-coding `yarn tsc`, `yarn build:knip-reports`, and so on.
 
-| Intent | How agents resolve it |
-|--------|------------------------|
-| Typecheck | Locate `tsc`, `typecheck`, `build:all`, or equivalent in `scripts`. |
-| Format / lint | Use the repo’s Prettier or ESLint entry points. |
-| Public API / unused code | Discover `build:api-reports`, `build:knip-reports`, etc. (often **workspace root**). Outputs can be **stale** until run; feature and bug workflows run these **once at the end**—the **human** decides what to commit. |
-| OpenAPI / codegen | Often only on the **plugin** `package.json` (e.g. `openapi`, `./scripts/openapi.sh`), not on the workspace root—see [bulk-import-backend](https://github.com/redhat-developer/rhdh-plugins/blob/main/workspaces/bulk-import/plugins/bulk-import-backend/package.json) vs [workspace root](https://github.com/redhat-developer/rhdh-plugins/blob/main/workspaces/bulk-import/package.json). |
-| Tests | Prefer **scoped** runs in monorepos (`yarn workspace <name> test`, `pnpm --filter`, `turbo`/`nx` per repo docs) for packages you changed; full-tree only when CI or docs require it. See **`rhdh-global-culture.mdc` §5** (“Monorepo: scoped tests”). |
-| Changesets | Use the repo’s `changeset` script. **One** changeset can list **multiple** packages—use that for cross-package features/fixes instead of conflicting files. See **§5** (“Monorepo: one coherent changeset”). Bug fixes: **consumer-facing** changelog text—no internal Bug/Jira IDs in the changeset body (use the PR for traceability). |
+| Intent                   | How agents resolve it                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Typecheck                | Locate `tsc`, `typecheck`, `build:all`, or equivalent in `scripts`.                                                                                                                                                                                                                                                                                                                        |
+| Format / lint            | Use the repo’s Prettier or ESLint entry points.                                                                                                                                                                                                                                                                                                                                            |
+| Public API / unused code | Discover `build:api-reports`, `build:knip-reports`, etc. (often **workspace root**). Outputs can be **stale** until run; feature and bug workflows run these **once at the end**—the **human** decides what to commit.                                                                                                                                                                     |
+| OpenAPI / codegen        | Often only on the **plugin** `package.json` (e.g. `openapi`, `./scripts/openapi.sh`), not on the workspace root—see [bulk-import-backend](https://github.com/redhat-developer/rhdh-plugins/blob/main/workspaces/bulk-import/plugins/bulk-import-backend/package.json) vs [workspace root](https://github.com/redhat-developer/rhdh-plugins/blob/main/workspaces/bulk-import/package.json). |
+| Tests                    | Prefer **scoped** runs in monorepos (`yarn workspace <name> test`, `pnpm --filter`, `turbo`/`nx` per repo docs) for packages you changed; full-tree only when CI or docs require it. See **`rhdh-global-culture.local.mdc` §5** (“Monorepo: scoped tests”).                                                                                                                                |
+| Changesets               | Use the repo’s `changeset` script. **One** changeset can list **multiple** packages—use that for cross-package features/fixes instead of conflicting files. See **§5** (“Monorepo: one coherent changeset”). Bug fixes: **consumer-facing** changelog text—no internal Bug/Jira IDs in the changeset body (use the PR for traceability).                                                   |
 
 ### Task context and paired plans
 
@@ -70,16 +70,16 @@ You are not limited to a single file per task: add **additional files** in that 
 
 Keep generated plans **next to** the **`context/`** you used (same rules as above). Reproduction logs and scratch command output should stay under that **`plans/`** tree as well, not in tracked plugin sources, unless you direct otherwise.
 
-| Layout | Example plan path |
-|--------|-------------------|
-| In-repo | `.cursor/plans/PLAN-RHIDP-567.md` |
+| Layout      | Example plan path                                             |
+| ----------- | ------------------------------------------------------------- |
+| In-repo     | `.cursor/plans/PLAN-RHIDP-567.md`                             |
 | Out-of-tree | `~/work/rhdh-agent-context/my-plugin/plans/PLAN-RHIDP-567.md` |
 
-Full resolution rules live in **`rhdh-global-culture.mdc`** (always applied): **§5** for CI script discovery; **§6** for **`context/`** / **`plans/`** pairing, session handoff, upstream escalation, **open-source etiquette** (minimal diff, CONTRIBUTING), and optional **`PR-DESCRIPTION-[TASK-ID].md`** for paste-ready title/body when **you** open the PR on the host.
+Full resolution rules live in **`rhdh-global-culture.local.mdc`** (always applied): **§5** for CI script discovery; **§6** for **`context/`** / **`plans/`** pairing, session handoff, upstream escalation, **open-source etiquette** (minimal diff, CONTRIBUTING), and optional **`PR-DESCRIPTION-[TASK-ID].md`** for paste-ready title/body when **you** open the PR on the host.
 
 #### Session handoff and escalation (agents)
 
-When work pauses across chats or engineers, agents should update **`### Session handoff`** inside the active **`plans/*.md`** file (what finished, commands run, **next step**, open questions). If the issue belongs in **Backstage core** or **another repo package**, use **`### Upstream vs local`** and stop for scope—see **`rhdh-global-culture.mdc` §6**.
+When work pauses across chats or engineers, agents should update **`### Session handoff`** inside the active **`plans/*.md`** file (what finished, commands run, **next step**, open questions). If the issue belongs in **Backstage core** or **another repo package**, use **`### Upstream vs local`** and stop for scope—see **`rhdh-global-culture.local.mdc` §6**.
 
 ### Credentials and pasted content (non-negotiable)
 
@@ -122,7 +122,7 @@ Verify with `git check-ignore -v .cursor/context/foo.txt`.
 
 **Optional:** a **global excludes file** (`git config --global core.excludesfile ~/.config/git/ignore`) with the same lines ignores those paths in **every** repository on your machine for your user. That can save you in locked-down clones but is easy to forget on a new laptop—document it for yourself.
 
-**Rules in this catalog** use **`.cursor/context/`** as the in-repo convention and explicitly allow requirements from any **`context/`** path or **@**-mentioned file outside the repo (`rhdh-global-culture.mdc`, feature/bug/reviewer rules). If nothing lives under `.cursor/context/`, **@** your `context/` folder or paste a short sanitized summary in the first message.
+**Rules in this catalog** use **`.cursor/context/`** as the in-repo convention and explicitly allow requirements from any **`context/`** path or **@**-mentioned file outside the repo (`rhdh-global-culture.local.mdc`, feature/bug/reviewer rules). If nothing lives under `.cursor/context/`, **@** your `context/` folder or paste a short sanitized summary in the first message.
 
 **Plans** are written to **`plans/`** paired with that **`context/`** (see [Task context and paired plans](#task-context-and-paired-plans)). Add **`.cursor/plans/`** to `.gitignore` when you use the in-repo layout; out-of-tree **`plans/`** needs no repo change.
 
@@ -156,20 +156,20 @@ Keep names descriptive; split across multiple files inside **`context/`** if nee
 
 These are illustrative prompts; adapt paths and keys to your plugin and ticket.
 
-| Rule                  | When to use it                                             | Example                                                                                                                                                                                                                                                                  |
-| --------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Global culture**    | Any TS/Backstage work in scope of the rule’s globs         | No extra step—it applies in the background. You can still say: “Follow RHDH standards: no `any`, Backstage new backend system, `mockServices` in tests.”                                                                                                                 |
+| Rule                  | When to use it                                             | Example                                                                                                                                                                                                                                          |
+| --------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Global culture**    | Any TS/Backstage work in scope of the rule’s globs         | No extra step—it applies in the background. You can still say: “Follow RHDH standards: no `any`, Backstage new backend system, `mockServices` in tests.”                                                                                         |
 | **Feature architect** | New capability, multi-file change, need a phased plan      | **@** `.cursor/context/rhidp-567.txt` _or_ **@** `~/work/…/my-plugin/context/rhidp-567.txt`; discovery, then **`plans/PLAN-RHIDP-567.md`** (`.cursor/plans/` or `…/my-plugin/plans/` respectively). **Stop for approval before implementation.** |
-| **Bug detective**     | Reported defect; need repro and evidence before a fix      | **@** **`context/`** bug file; workflow writes **`plans/INVESTIGATION-…`**, failing test first—**no fix until the test fails for the right reason.** |
-| **Expert reviewer**   | PR or branch ready for a hard pass                         | Review `plugins/foo-backend/` against **@** `…/context/rhidp-567.txt`; produce **`plans/REVIEW-RHIDP-567.md`** next to that `context/`. |
-| **Test architect**    | Weak tests, big bump coming, or “do we trust this wiring?” | Audit `@internal/plugin-foo-backend`; write **`plans/TEST-PLAN-plugin-foo-backend.md`** (paired `plans/` when you **@** task context, else `.cursor/plans/`). |
-| **Version integrity** | Planning or executing a Backstage/RHDH version jump        | Bump workflow; output **`plans/UPGRADE-REPORT-1.42.md`** (same pairing rules; default `.cursor/plans/` if no `context/` path). |
+| **Bug detective**     | Reported defect; need repro and evidence before a fix      | **@** **`context/`** bug file; workflow writes **`plans/INVESTIGATION-…`**, failing test first—**no fix until the test fails for the right reason.**                                                                                             |
+| **Expert reviewer**   | PR or branch ready for a hard pass                         | Review `plugins/foo-backend/` against **@** `…/context/rhidp-567.txt`; produce **`plans/REVIEW-RHIDP-567.md`** next to that `context/`.                                                                                                          |
+| **Test architect**    | Weak tests, big bump coming, or “do we trust this wiring?” | Audit `@internal/plugin-foo-backend`; write **`plans/TEST-PLAN-plugin-foo-backend.md`** (paired `plans/` when you **@** task context, else `.cursor/plans/`).                                                                                    |
+| **Version integrity** | Planning or executing a Backstage/RHDH version jump        | Bump workflow; output **`plans/UPGRADE-REPORT-1.42.md`** (same pairing rules; default `.cursor/plans/` if no `context/` path).                                                                                                                   |
 
 **Tip:** Combine a rule with **@** references—for example `@.cursor/context/rhidp-567.txt` or `@~/work/…/my-plugin/context/rhidp-567.txt`, plus `@plugins/foo-backend/src/service/router.ts`—so **`plans/`** resolves next to that **`context/`** and discovery stays grounded in both ticket and code.
 
 ### Picking which rules apply
 
-`rhdh-global-culture.mdc` is the baseline (**alwaysApply**). Other rules activate when you work in matching files (per `globs`) or when your prompt makes it obvious you want that workflow; after GitHub/GitLab import, they are available without copying files into the repo.
+`rhdh-global-culture.local.mdc` is the baseline (**alwaysApply**). Other rules activate when you work in matching files (per `globs`) or when your prompt makes it obvious you want that workflow; after GitHub/GitLab import, they are available without copying files into the repo.
 
 ### Ignoring `.cursor/` so nothing sensitive is committed
 
@@ -233,7 +233,7 @@ Write plans/UPGRADE-REPORT-B.md: changelog trace, breaking changes vs our integr
 ### Rule maintenance cadence
 
 - **After a major Backstage or RHDH release** your team actually ships, do a short **rule retro** while memory is fresh: did any workflow in these rules assume scripts or APIs that no longer match your repos? Capture gaps in standup or a doc, then update the relevant `.mdc` (and **`description`** frontmatter when behavior changes).
-- **[`rhdh-version-integrity.mdc`](.cursor/rules/rhdh-version-integrity.mdc)** work is a natural trigger—upgrade reports and repeated bump friction usually surface what the rules should say next.
+- **[`rhdh-version-integrity.local.mdc`](.cursor/rules/rhdh-version-integrity.local.mdc)** work is a natural trigger—upgrade reports and repeated bump friction usually surface what the rules should say next.
 - If nobody is bumping for a while, a **calendar check** (for example quarterly) is enough to skim Backstage release notes and ask whether global culture §5 examples or feature/version text still read true.
 
 ## Contributing

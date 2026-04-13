@@ -1,8 +1,8 @@
 # Example feature / epic / story context (template)
 
-**Replace `XXX` in the filename with your issue key** (for example `rhidp-567.txt`). Store this template under **`.cursor/context/`** or under an out-of-repo **`context/`** folder; **@**-mention the path when it is outside `.cursor/`. Feature-oriented rules (`rhdh-feature-architect.mdc`, `rhdh-expert-reviewer.mdc`) compare implementation against that material—whether it lives in `.cursor/context/` or elsewhere.
+**Replace `XXX` in the filename with your issue key** (for example `rhidp-567.txt`). Store this template under **`.cursor/context/`** or under an out-of-repo **`context/`** folder; **@**-mention the path when it is outside `.cursor/`. Feature-oriented rules (`rhdh-feature-architect.local.mdc`, `rhdh-expert-reviewer.local.mdc`) compare implementation against that material—whether it lives in `.cursor/context/` or elsewhere.
 
-Plans and reviews go under sibling **`plans/`** (e.g. **`.cursor/plans/`** or **`<agent-root>/plans/`** next to your **`context/`**). See `rhdh-global-culture.mdc`.
+Plans and reviews go under sibling **`plans/`** (e.g. **`.cursor/plans/`** or **`<agent-root>/plans/`** next to your **`context/`**). See `rhdh-global-culture.local.mdc`.
 
 ---
 
@@ -69,7 +69,7 @@ Integrations need to create multiple foo items in one round trip. Today clients 
 
 ## Notes for the agent (Feature Architect workflow)
 
-- After each **phase** (or when stopping), update **`### Session handoff`** in **`plans/PLAN-*.md`** (`rhdh-global-culture.mdc` §6).
+- After each **phase** (or when stopping), update **`### Session handoff`** in **`plans/PLAN-*.md`** (`rhdh-global-culture.local.mdc` §6).
 - If the gap is **upstream** (Backstage core or another package), add **`### Upstream vs local`** and get user direction before editing outside the scoped plugin(s).
-- Optional: **`plans/PR-DESCRIPTION-[TASK-ID].md`** with paste-ready PR title/body for **you** to use when opening the PR manually (`rhdh-global-culture.mdc` §6).
+- Optional: **`plans/PR-DESCRIPTION-[TASK-ID].md`** with paste-ready PR title/body for **you** to use when opening the PR manually (`rhdh-global-culture.local.mdc` §6).
 

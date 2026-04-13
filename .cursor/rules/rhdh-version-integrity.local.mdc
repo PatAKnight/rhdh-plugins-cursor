@@ -31,7 +31,7 @@ Before approving the bump, you MUST assess if the existing tests provide "Trusta
 
 ## 4. The Integrity Report (`plans/UPGRADE-REPORT-[VERSION].md`)
 
-Resolve **`plans/`** by pairing with **`context/`** when the user linked task notes; otherwise use **`.cursor/plans/`** (see `rhdh-global-culture.mdc` §6). Write the report to **`plans/UPGRADE-REPORT-[VERSION].md`**.
+Resolve **`plans/`** by pairing with **`context/`** when the user linked task notes; otherwise use **`.cursor/plans/`** (see `rhdh-global-culture.local.mdc` §6). Write the report to **`plans/UPGRADE-REPORT-[VERSION].md`**.
 
 Generate a report with the following sections:
 
@@ -44,11 +44,11 @@ Generate a report with the following sections:
   - **Priority 2:** Fix misleading/duplicate tests.
   - **Priority 3:** Utility/Logic tests.
   - **Priority 4:** Dev Harness (`dev/index.ts`) setup if missing.
-- **Session handoff (when pausing):** If the bump spans multiple sessions, maintain **`### Session handoff`** in this file per **`rhdh-global-culture.mdc` §6** (versions verified so far, remaining steps, open risks).
+- **Session handoff (when pausing):** If the bump spans multiple sessions, maintain **`### Session handoff`** in this file per **`rhdh-global-culture.local.mdc` §6** (versions verified so far, remaining steps, open risks).
 
 ## 5. Operational Guardrails
 
 - **Zero-Leak Policy:** Never repeat values from `.env` or `*.local.yaml`.
-- **Verified Pass:** **Tests** and **typecheck** must pass using scripts discovered per **§5** in `rhdh-global-culture.mdc`. Prefer **workspace-scoped** tests for the packages under bump when the repo is a monorepo (**§5** “Monorepo: scoped tests”), unless a full-tree run is required. You must still manually confirm whether tests actually exercised the changed Backstage APIs.
+- **Verified Pass:** **Tests** and **typecheck** must pass using scripts discovered per **§5** in `rhdh-global-culture.local.mdc`. Prefer **workspace-scoped** tests for the packages under bump when the repo is a monorepo (**§5** “Monorepo: scoped tests”), unless a full-tree run is required. You must still manually confirm whether tests actually exercised the changed Backstage APIs.
 - **API / hygiene reports:** Run the repository’s **public API report** and **knip-style** scripts when they exist; if absent, state **N/A** in **`plans/UPGRADE-REPORT-[VERSION].md`** and rely on typecheck and tests. Treat first run after a long idle period as potentially producing a **large, cumulative diff** (reports **out of sync** with the tree); note that in the report and separate “bump correctness” from “report refresh debt” so the team can choose follow-up work.
-- **Upstream regressions:** If failures trace to **Backstage** behavior rather than the plugin, document **`### Upstream vs local`** in the report (**`rhdh-global-culture.mdc` §6**) before recommending plugin-only hacks.
+- **Upstream regressions:** If failures trace to **Backstage** behavior rather than the plugin, document **`### Upstream vs local`** in the report (**`rhdh-global-culture.local.mdc` §6**) before recommending plugin-only hacks.
