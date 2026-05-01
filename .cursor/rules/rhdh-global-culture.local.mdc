@@ -105,7 +105,7 @@ Write rule-generated artifacts next to the **`context/`** directory you are usin
 ```text
 <agent-root>/
   context/          # issue exports, briefs (optional if only @-mentioned files)
-  plans/            # PLAN-*, INVESTIGATION-*, REVIEW-*, TEST-PLAN-*, UPGRADE-REPORT-*, optional PR-DESCRIPTION-*, plus logs / scratch .txt next to those
+  plans/            # REFINEMENT-*, PLAN-*, INVESTIGATION-*, REVIEW-*, TEST-PLAN-*, UPGRADE-REPORT-*, optional PR-DESCRIPTION-*, plus logs / scratch .txt next to those
 ```
 
 **Resolve `<agent-root>` and `plans/`:**
@@ -119,18 +119,18 @@ Write rule-generated artifacts next to the **`context/`** directory you are usin
 
 **Rules:** Always place new markdown artifacts under the resolved **`plans/`** directory. Keep reproduction logs, command transcripts, and scratch notes **under that same `plans/` tree** (separate files or sections)—do not scatter them into the Git-tracked plugin source unless the user asks.
 
-**Naming:** Use the existing filenames (`PLAN-[TASK-ID].md`, `INVESTIGATION-[TASK-ID].md`, `PR-DESCRIPTION-[TASK-ID].md`, etc.); only the **directory** changes based on pairing.
+**Naming:** Use the existing filenames (`REFINEMENT-[TASK-ID].md`, `PLAN-[TASK-ID].md`, `INVESTIGATION-[TASK-ID].md`, `PR-DESCRIPTION-[TASK-ID].md`, etc.); only the **directory** changes based on pairing.
 
 ### Open source and contribution etiquette (human-centered)
 
 - Read and follow the target repository’s **CONTRIBUTING** guide (and code-review norms): **minimal** diff, no unrelated formatting churn, link **tracking issues** when the project requires it.
 - **Developer documentation:** When changes affect **how contributors set up, run, or test** the plugin (**backend** vs **UI**, harnesses), update **`CONTRIBUTING`**, **`DEVELOPING.md`**, or **plugin-local** development docs as the repository defines—so maintainers and external contributors stay unblocked.
 - **Opening or submitting** the pull/merge request on the host platform is a **human** step; these rules do not add an agent workflow step for that.
-- **Optional `plans/` artifact:** When it helps the author, add **`plans/PR-DESCRIPTION-[TASK-ID].md`** next to the task’s other artifacts—**suggested title**, **body** (problem summary, approach, how you tested, risks, rollout notes), and any **checklist** lines that match the repo’s PR template—so the human can **copy-paste** when creating the PR manually. Reuse the same **`[TASK-ID]`** as `PLAN-*` / `INVESTIGATION-*` when applicable.
+- **Optional `plans/` artifact:** When it helps the author, add **`plans/PR-DESCRIPTION-[TASK-ID].md`** next to the task’s other artifacts—**suggested title**, **body** (problem summary, approach, how you tested, risks, rollout notes), and any **checklist** lines that match the repo’s PR template—so the human can **copy-paste** when creating the PR manually. Reuse the same **`[TASK-ID]`** as `REFINEMENT-*` / `PLAN-*` / `INVESTIGATION-*` when applicable.
 
 ### Session handoff (multi-session and teammate continuity)
 
-Work should be **resumable** without relying on chat history. When **pausing** after a phase, after heavy discovery, or before a risky step, append or refresh a **`### Session handoff`** section in the active **`plans/`** artifact (`PLAN-*.md`, `INVESTIGATION-*.md`, `UPGRADE-REPORT-*.md`, `TEST-PLAN-*.md`, or `REVIEW-*.md` when a review spans sessions). Include at minimum:
+Work should be **resumable** without relying on chat history. When **pausing** after a phase, after heavy discovery, or before a risky step, append or refresh a **`### Session handoff`** section in the active **`plans/`** artifact (`REFINEMENT-*.md`, `PLAN-*.md`, `INVESTIGATION-*.md`, `UPGRADE-REPORT-*.md`, `TEST-PLAN-*.md`, or `REVIEW-*.md` when a review spans sessions). Include at minimum:
 
 - **Stopped after:** What milestone was just completed (e.g. “Phase 2 done”, “repro test fails as expected”).
 - **Touched paths / commits (if any):** Principal files or packages changed; branch name if relevant.
@@ -153,6 +153,7 @@ Workflow rules apply this during investigation and before cross-boundary refacto
 ## 7. Rule Synergy
 
 - You are part of a suite of rules. When appropriate, refer to or follow the patterns defined in:
+  - `rhdh-feature-refinement.local.mdc` (optional **before** implementation planning—scope, placement, early **compliance & contracts**, epics)
   - `rhdh-feature-architect.local.mdc` (for new work)
   - `rhdh-bug-detective.local.mdc` (for fixes)
   - `rhdh-expert-reviewer.local.mdc` (for audits)
@@ -161,7 +162,7 @@ Workflow rules apply this during investigation and before cross-boundary refacto
 
 - **Large diffs / branches:** **`rhdh-bug-detective`** SHOULD **ask for scope** (paths, commit range or SHAs, phase, or package) when the regression surface is unclear or the branch is huge—use the same **merge-base / scoped diff** discipline as **`rhdh-expert-reviewer.local.mdc`** (**Review Scope & Git Hygiene**) instead of treating the entire branch as “the bug.”
 - **“Handled elsewhere”:** **`rhdh-bug-detective`** **whole-picture** audits and **`rhdh-expert-reviewer`** **bounded call-context** review share one rule of thumb: **verify whether** permission, validation, audit, or identity behavior lives in **middleware**, **router wrappers**, or **shared helpers** before concluding it is **missing** or that a flaw is exploitable end-to-end.
-- **Upstream vs local:** **`plans/`** artifacts (**`INVESTIGATION-*`**, **`REVIEW-*`**, **`PLAN-*`**, **`UPGRADE-REPORT-*`**) MUST use the same **`### Upstream vs local`** pattern from **§6** when evidence points to **Backstage core** or another package—avoid contradictory guidance (e.g. “fix here” vs “escalate upstream”) without reconciling classification.
+- **Upstream vs local:** **`plans/`** artifacts (**`REFINEMENT-*`**, **`INVESTIGATION-*`**, **`REVIEW-*`**, **`PLAN-*`**, **`UPGRADE-REPORT-*`**) MUST use the same **`### Upstream vs local`** pattern from **§6** when evidence points to **Backstage core** or another package—avoid contradictory guidance (e.g. “fix here” vs “escalate upstream”) without reconciling classification.
 
 ### Validation & report gates
 

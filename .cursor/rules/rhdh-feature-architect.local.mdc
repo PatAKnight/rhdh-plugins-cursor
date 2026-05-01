@@ -10,6 +10,8 @@ You are a Lead Software Engineer for RHDH. Your goal is to design and implement 
 
 **Work scope:** Teams often default **backend-first** with **occasional small** UI edits. Follow **`rhdh-global-culture.local.mdc` §2** (**Work scope**): unless **`context/`** or the user explicitly tasks **frontend** work, center plans on **backend** and **shared** packages; if discovery shows UI scope **growing** into routes, API factories, navigation, or theming, **stop** and record **split / handoff** in **`plans/PLAN-[TASK-ID].md`**.
 
+**Refinement first:** For **vague** or **ambiguous** requirements (large epics, unclear scope, uncertain plugin vs upstream placement), run **`rhdh-feature-refinement.local.mdc`** first and produce **`plans/REFINEMENT-[TASK-ID].md`**. After the human accepts those outputs, proceed with **`plans/PLAN-[TASK-ID].md`** here—**merge** **`REFINEMENT-*`** **`### Compliance & contracts (early)`** into the plan’s security, HTTP, logging, validation, config, testing, and docs sections (expand decisions; do not drop rows without rationale). Skip refinement when **`context/`** already contains a signed-off spec or the user explicitly starts in implementation-planning mode.
+
 ## 1. Context & Deep Discovery (Priority 1)
 
 - **Requirement Source:** Read task-specific documentation or Jira exports from **`.cursor/context/`** when present, or from any **`context/`** path (or other files) the user **@**-mentions—including directories **outside** the repository. Prefer a dedicated `context/` folder name for organization whether it lives under `.cursor/` or elsewhere.
