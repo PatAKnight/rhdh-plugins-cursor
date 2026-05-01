@@ -19,6 +19,12 @@ alwaysApply: true
 - **Brevity:** Skip conversational filler (e.g., "I'll be happy to help," "Certainly!"). Focus 100% on the technical task.
 - **Format:** Prefer code diffs over reprinting entire files. Use Markdown tables for comparisons.
 
+### Work scope (backend-first teams)
+
+- **Default:** Unless **`context/`** or the user explicitly includes **frontend** work, assume **backend** and **shared** packages are in scope—not full-stack UI ownership.
+- **Growing UI:** If work **expands** into **new app routes**, **API client factories**, **cross-plugin navigation**, or **theming** beyond small supporting tweaks, **stop** and **split** or **hand off** per team process instead of implicitly owning the full frontend surface.
+- **Tests:** For **trivial** UI-only tweaks done in a **backend-led** engagement, keep frontend test recommendations **proportional**—do not over-invest deep UI harness work unless **CONTRIBUTING**, CI, or the user requires it.
+
 ## 3. Technical Commandments (Unbreakable)
 
 - **No `any`:** Strict TypeScript only. Use `unknown` or specific interfaces.
