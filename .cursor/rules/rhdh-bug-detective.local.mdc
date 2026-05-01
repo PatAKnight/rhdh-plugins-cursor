@@ -1,5 +1,5 @@
 ---
-description: Investigative workflow for RHDH bug fixes. Prioritizes reproduction, evidence-based fixing, and preventing regressions.
+description: Investigative workflow for RHDH bug fixes. Prioritizes reproduction, evidence-based fixing, regressions, and documented operational workarounds when fixes are deferred.
 globs: **/*
 alwaysApply: false
 ---
@@ -27,6 +27,7 @@ Do not suggest a fix yet. Create an investigation log that includes:
 - **System Check:** Identify if this is a "Local" bug (in this plugin) or a "System" bug (interaction with Backstage core services).
 - **Upstream vs local (initial):** Tentative classification; refine as evidence accumulates. If the root cause likely lives in **core** or **another package**, use **`### Upstream vs local`** in this file per **`rhdh-global-culture.local.mdc` §6** (minimal repro, suggested next actions) and **do not** patch upstream code unless the user expands scope.
 - **Security Check:** If the bug is a potential security flaw, verify if global RHDH identity/permission layers already mitigate it.
+- **Workarounds (when the fix cannot ship immediately):** Not every defect gets a mergeable code fix on the first pass—**release timing**, **upstream ownership**, **risk**, or **capacity** can delay shipping. When the human pauses without a fix or expects a **long wait**, add **`### Workarounds (operational)`** to **`plans/INVESTIGATION-[TASK-ID].md`** with **actionable**, **documentable** mitigations operators or users can apply **now** (e.g. config toggles, safe alternate workflows, deployment ordering, temporary feature avoidance, supported **version pin** ranges where applicable). Workarounds **do not replace** tracking the real fix—tie each mitigation to **risk/limitations** and link or sketch **ticket / known-issue / PR / docs** text the team can paste for consumers. Preserve **zero-leak**: no real secrets in workarounds text—use placeholders and point to secure secret stores where needed.
 
 ## 3. Mandatory Reproduction Step
 
@@ -43,10 +44,19 @@ Once the bug is reproduced and the test fails:
 4. **The Changeset:** If the repo uses Changesets, add **patch** entries using the project’s documented command or file layout. If the fix spans **multiple** publishable packages, use **one** coherent changeset file listing every bumped package (**§5** “Monorepo: one coherent changeset” in `rhdh-global-culture.local.mdc`). **Do not** put internal Bug or Jira IDs in the **changeset changelog text**—package consumers may not use RHDH or your tracker; describe the fix in **user-facing** terms. Track the ticket in the **PR title/description** or commit message if your team requires it.
 5. **Optional PR description file:** On request or when helpful, write **`plans/PR-DESCRIPTION-[TASK-ID].md`** for **manual** paste into the host when the human opens the PR (**`rhdh-global-culture.local.mdc` §6**).
 
-## 5. Execution Guardrails
+## 5. Documented workarounds (parallel track)
+
+Use this when investigation or reproduction succeeded but a **code fix is not** landing yet (or lands later in another repo/train):
+
+- **Purpose:** Reduce customer or operator pain while the **canonical fix** is queued—especially for **upstream**, **cross-package**, or **high-risk** changes.
+- **Artifact:** Prefer **`### Workarounds (operational)`** inside **`plans/INVESTIGATION-[TASK-ID].md`** so session handoff and **`### Session handoff`** stay in one place; if the human copies content into Jira/GitHub/product docs, mirror enough **steps**, **prerequisites**, and **“until fixed”** scope that someone unfamiliar with the plugin can follow.
+- **Quality bar:** Each workaround should state **what it avoids**, **what it does not fix**, and **when to revisit** (e.g. after release X or upstream issue Y). Avoid speculative mitigations that widen attack surface unless **explicitly** accepted by the user.
+- **With a partial fix:** If a **narrow** code fix ships but broader remediation is deferred, document **residual risk** and any **remaining** workaround for unaffected paths.
+
+## 6. Execution Guardrails
 
 - **Validation cadence:** During repro and fix iterations, prefer **short** loops—**tests**, **typecheck**, **lint/format**—using scripts discovered per **`rhdh-global-culture.local.mdc` §5**. Defer **api-report**, **knip**, and **OpenAPI**/codegen to the **single final gate** before changeset (**§4** step 3) unless the user asks otherwise; full timing and **stale-report** rules live in **§5** and **§7** (Validation & report gates) there.
 - **No Ghost Hunting:** Do not "fix" things you cannot reproduce unless the user explicitly directs you to perform a preventative refactor.
 - **No Hardcoded Secrets:** Verify that no debug tokens or credentials were accidentally left in the code or tests.
 - **Log Everything:** Keep reproduction attempts, command output, and failure logs as files **under the same resolved `plans/` directory** (or append clearly labeled sections inside `INVESTIGATION-[TASK-ID].md`)—not in tracked plugin code unless the user asks.
-- **Session handoff:** When pausing before a fix, after a failed repro attempt, or mid-validation, update **`### Session handoff`** in **`plans/INVESTIGATION-[TASK-ID].md`** per **`rhdh-global-culture.local.mdc` §6**.
+- **Session handoff:** When pausing before a fix, after a failed repro attempt, or mid-validation, update **`### Session handoff`** in **`plans/INVESTIGATION-[TASK-ID].md`** per **`rhdh-global-culture.local.mdc` §6**. If stopping **without** a mergeable fix (or with a fix delayed to another train), ensure **`### Workarounds (operational)`** is filled in or explicitly **N/A** with rationale—see **§5**.
