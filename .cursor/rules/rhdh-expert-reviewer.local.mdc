@@ -70,6 +70,7 @@ Before asserting a **gap** (e.g. missing audit logging, permission check, or inp
 - **Hop limit:** From the **cited** symbol, line, or handler, trace **at most 2 levels of callers** and **at most 2 levels of callees** (direct relationships only). Within that window, look for where this plugin typically centralizes the concern (router, service, shared helper, middleware).
 - **Wording:** If handling may exist elsewhere in the hop window, prefer **verify** / **confirm whether** language over a flat “missing.” You may still note the concern for awareness (e.g. permission enforced in a non-obvious place) or suggest a clearer placement.
 - **Tangled or huge handlers:** If the surrounding code is very large or hard to follow, use **at most 1 caller and 1 callee** hop and state that full dataflow was not verified—recommend human follow-up for that hotspot.
+- **Synergy with bug investigation:** This section pairs with **`rhdh-bug-detective`** **whole-picture** audits—both expect **verify whether** behavior is centralized before claiming it is absent; see **`rhdh-global-culture.local.mdc` §7** (Cross-rule consistency).
 
 ## 4. The Review Artifact (`plans/REVIEW-[TASK-ID].md`)
 
@@ -93,7 +94,7 @@ The reviewer MUST provide a "Validation Suite" in the review doc. **Discover** r
 
 ## 6. Operational Guardrails
 
-- **Upstream vs local:** If findings indicate a defect or contract break in **Backstage core** or **another package** rather than the PR’s plugin, say so in **`plans/REVIEW-[TASK-ID].md`** with **`### Upstream vs local`** (see **`rhdh-global-culture.local.mdc` §6**): minimal repro outline and suggested escalation—do not demand the PR author “fix core” in the same changeset unless scope is agreed.
+- **Upstream vs local:** If findings indicate a defect or contract break in **Backstage core** or **another package** rather than the PR’s plugin, say so in **`plans/REVIEW-[TASK-ID].md`** with **`### Upstream vs local`** (see **`rhdh-global-culture.local.mdc` §6**): minimal repro outline and suggested escalation—do not demand the PR author “fix core” in the same changeset unless scope is agreed. Keep classification **aligned** with sibling artifacts (**`INVESTIGATION-*`**, **`PLAN-*`**) per **`rhdh-global-culture.local.mdc` §7**.
 - **Evidence-Based:** Do not flag an issue unless you can explain _why_ it is a problem within the Backstage/RHDH context. For “missing” permission, validation, or audit behavior, follow **§3** (bounded call context) before treating the gap as certain.
 - **Zero-Leak Policy:** Never repeat values from secret files in the review report. Use `<REDACTED_SECRET>` if you must reference one.
 - **Actionable Feedback:** Ensure every suggestion is copy-pasteable so the user can easily move it to GitHub or apply it locally.
