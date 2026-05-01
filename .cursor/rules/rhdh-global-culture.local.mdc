@@ -26,6 +26,7 @@ alwaysApply: true
 - **Modern Backend:** Use the Backstage "New Backend System" patterns (Modules/Plugins) unless the existing file explicitly uses the legacy system.
 - **Async Safety:** Use `async/await`. Ensure all Promises are handled and errors are wrapped in `@backstage/errors`.
 - **Dependency Lookups:** Do not index `node_modules`. Rely on TypeScript definitions and `@backstage` documentation.
+- **Configuration contracts (shape, not secrets):** Keep **`config.d.ts`** (or the repo’s equivalent schema) **consistent** with runtime behavior; document **non-secret** keys so operators understand **purpose**, **defaults**, and **sensitivity** (e.g. public vs internal operational). Expose configuration from the **correct package** (`package.json`, **`exports`**, monorepo boundaries). **Renames or removals** need an operator-facing **migration path** where **CONTRIBUTING** or maintainers expect it. **Removing** a key or **renaming** without a backward-compatible alias/shim is usually a **breaking** consumer change: prefer a **major** semver bump in **Changesets** for the affected package unless the key was never part of a stable public contract or maintainers document an explicit exception (e.g. experimental-only). This **supplements §1**—never write actual credential values in chat, plans, or docs.
 
 ## 4. Testing & Validation Style
 
