@@ -62,6 +62,7 @@ For every item in the plan, provide:
 
 ## 4. Operational Guardrails
 
+- **External integration / e2e repositories:** Team **overlay** and credential-backed integration coverage is maintained in **[`redhat-developer/rhdh-plugin-export-overlays`](https://github.com/redhat-developer/rhdh-plugin-export-overlays)** under per-plugin **`workspaces/`** trees—including plugins whose **source** is not in `rhdh-plugins` (e.g. RBAC: [`workspaces/rbac/e2e-tests`](https://github.com/redhat-developer/rhdh-plugin-export-overlays/tree/main/workspaces/rbac/e2e-tests)). **Invariant:** not the plugin repo under audit; locate the right **`workspaces/<plugin>`** folder when drafting **`TEST-PLAN-*.md`** follow-ups. Call out recommended additions or updates, whether work belongs in a **follow-up** ticket, and likely **ownership** (backend vs frontend) per team norms—stay aligned with **`rhdh-feature-architect`** / **`rhdh-expert-reviewer`** expectations for coverage hooks.
 - **Backend-led scope:** When the engagement is primarily **backend** with only **small** supporting **frontend** edits, **prioritize** backend wiring, HTTP, and integration risks in **`TEST-PLAN-*.md`**; do **not** prescribe heavy **frontend** test depth for **trivial** UI-only changes unless **CONTRIBUTING**, CI, or the user demands it—see **`rhdh-global-culture.local.mdc` §2** (**Work scope**).
 - **Zero-Leak Policy:** Never include or repeat values from `.env` or `*.local.yaml`.
 - **Backstage Native:** Favor `mockServices` and `setupRequestHandlers` over manual Jest mocks.
