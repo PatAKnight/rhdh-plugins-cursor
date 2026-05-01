@@ -36,7 +36,7 @@ Produce a prioritized, actionable plan based on the audit:
 
 ### Priority 1: Wiring & DI (Highest Risk)
 
-- **Backend Modules:** Sketch `startTestBackend` tests to assert action/processor registration via extension points.
+- **Backend Modules:** Sketch `startTestBackend` tests to assert action/processor registration via extension points; when modules register **timers**, **listeners**, or long-lived resources, note **teardown** coverage or document harness limits if full lifecycle cannot be asserted.
 - **Backend Plugins:** Sketch initialization tests ensuring HTTP routes/services are reachable.
 - **Frontend Plugins:** Sketch `TestApiProvider` / `MockApiRegistry` tests for factory resolution and plugin ID verification.
 
