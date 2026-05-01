@@ -93,6 +93,8 @@ Identify the Task ID from the context (e.g., RHDH-123). You MUST generate a phas
 
 ## 5. Execution Guardrails (The CI Workflow)
 
+**Validation cadence:** **Canonical** rules for script discovery, **heavy** generators (api-report, knip, OpenAPI), **command noise**, and **stale reports** are **`rhdh-global-culture.local.mdc` §5** and **§7** (Validation & report gates). The numbered steps below **implement** that policy for phased features—do not treat api-report/knip/OpenAPI as everyday loop commands.
+
 1. **Approval:** Wait for user confirmation of **`plans/PLAN-[TASK-ID].md`** (under the resolved `plans/` directory) before coding.
 2. **Phase-by-Phase:** Execute only one phase at a time. After each completed phase—or when stopping mid-feature—append or update **`### Session handoff`** in **`plans/PLAN-[TASK-ID].md`** per **`rhdh-global-culture.local.mdc` §6** so another session or teammate can continue.
 3. **Per-phase validation (Mandatory):** After each phase or significant code change, discover and run scripts per **§5** in `rhdh-global-culture.local.mdc`. **Only** these intents during phased work (use actual script names from **root and each touched package** `package.json`):

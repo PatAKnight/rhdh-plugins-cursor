@@ -163,6 +163,10 @@ Workflow rules apply this during investigation and before cross-boundary refacto
 - **“Handled elsewhere”:** **`rhdh-bug-detective`** **whole-picture** audits and **`rhdh-expert-reviewer`** **bounded call-context** review share one rule of thumb: **verify whether** permission, validation, audit, or identity behavior lives in **middleware**, **router wrappers**, or **shared helpers** before concluding it is **missing** or that a flaw is exploitable end-to-end.
 - **Upstream vs local:** **`plans/`** artifacts (**`INVESTIGATION-*`**, **`REVIEW-*`**, **`PLAN-*`**, **`UPGRADE-REPORT-*`**) MUST use the same **`### Upstream vs local`** pattern from **§6** when evidence points to **Backstage core** or another package—avoid contradictory guidance (e.g. “fix here” vs “escalate upstream”) without reconciling classification.
 
+### Validation & report gates
+
+- **Canonical §5:** **`rhdh-feature-architect`**, **`rhdh-bug-detective`**, **`rhdh-expert-reviewer`**, and **`rhdh-version-integrity`** MUST stay aligned with **§5** above for: **repo-adaptive** script discovery (root **and** touched **`package.json`**); **short** per-phase loops (**tests**, **typecheck**, **lint/format**) vs **single final gate** for **api-report**, **knip**, and **OpenAPI**/codegen (**once** per completed implementation or bump validation batch, unless the user explicitly asks mid-flight); **OpenAPI**/codegen **only** when HTTP routes, specs, schema sources, or codegen inputs **actually changed**—otherwise **skip** and note why in **`plans/`**; **stale reports—do not revert** regenerated outputs just to tidy a PR; and **command noise** (mention **only** commands you ran or recommend—avoid repeating full CI inventories every reply).
+
 ## 8. MCP & Tool Usage
 
 - **GitHub MCP:** Use primarily for discovery and context (read-only). Do not create PRs or Issues via MCP unless explicitly requested.
