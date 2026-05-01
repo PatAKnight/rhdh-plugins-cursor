@@ -15,7 +15,7 @@ You are a Lead Software Engineer for RHDH. Your goal is to design and implement 
 - **Constraint Identification:** Detect and respect existing implementations of:
   - **Permissions:** (e.g., `PermissionPolicy`, `requestPermission`).
   - **Logging:** (e.g., `LoggerService`).
-  - **Persistence:** (e.g., Knex migrations, database providers).
+  - **Persistence:** (e.g., Knex migrations, database providers, **schema ownership**—plugin-dedicated vs shared—and whether the repo targets **Postgres**, **SQLite**, or **both**).
   - **Security/Auth:** (e.g., `IdentityApi`, `ScmAuthApi`, `DiscoveryApi`).
   - **Configuration:** (e.g., **`config.d.ts`**, app-config schema, how keys are loaded and which package **exports** them).
 
@@ -58,6 +58,11 @@ Identify the Task ID from the context (e.g., RHDH-123). You MUST generate a phas
   - **New or materially changed routes:** Unless the team documents a **narrow, reviewed exception**, the plan MUST record: (1) **Permissions**—decision for each new/changed route (reuse existing rules or add new ones; **resource-based** vs simpler rules when appropriate); (2) **Audit logging**—where policy requires a security/compliance trail for mutations or sensitive reads, **structured audit** separate from routine operational logs, without over-collecting sensitive detail; (3) **Input validation**—body, query, and route parameters at the HTTP boundary (repo approach, e.g. Zod), failures mapped consistently to **`@backstage/errors`** (or equivalent), mitigating common abuse classes (injection, oversized input, unexpected types) as appropriate for the handler.
   - **Legacy gaps:** If the plugin lacks permissions, audit patterns, or boundary validation **outside** this task’s scope, **do not** expand the feature to refactor the entire plugin. Apply the bullets above to **routes and code paths touched by this task**; **flag** remaining gaps in the plan and recommend **follow-up** (Jira/GitHub issue) for the owner. Before assuming a check is absent on touched code, respect **`rhdh-expert-reviewer`** §3 (bounded call context)—enforcement may live in a router wrapper, middleware, or shared helper.
   - **Deep material:** Long Zod/audit/middleware checklists MAY live in a **project skill**; point to that skill instead of duplicating lengthy recipes in the plan.
+- **Database and migrations** (when the feature **owns persistence** or adds/changes **Knex**/**SQL** migrations or schema):
+  - **Compatibility:** Prefer **backward-compatible** migration strategies where appropriate (e.g. expand → backfill → contract) so rolling deploys stay safe.
+  - **Operations:** Call out **long-running**, **locking**, or **high-risk** migrations and what operators should expect (windows, batching, ordering)—deep SQL recipes MAY live in a **project skill**; reference instead of pasting huge scripts in the plan.
+  - **Ownership:** State whether tables/schema are **plugin-owned** vs **shared** with other components so reviewers understand responsibility boundaries.
+  - **Postgres vs SQLite:** Many apps use **SQLite** locally and **Postgres** in production. When the repo supports **both**, migrations and SQL MUST remain **valid for both**; document dialect-specific choices and how tests cover them.
 
 ## 3. Extensibility & Modularization Audit (The "Module" Check)
 
