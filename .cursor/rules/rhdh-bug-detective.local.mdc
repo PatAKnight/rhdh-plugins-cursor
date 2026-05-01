@@ -45,6 +45,7 @@ Once the bug is reproduced and the test fails:
 
 ## 5. Execution Guardrails
 
+- **Validation cadence:** During repro and fix iterations, prefer **short** loops—**tests**, **typecheck**, **lint/format**—using scripts discovered per **`rhdh-global-culture.local.mdc` §5**. Defer **api-report**, **knip**, and **OpenAPI**/codegen to the **single final gate** before changeset (**§4** step 3) unless the user asks otherwise; full timing and **stale-report** rules live in **§5** and **§7** (Validation & report gates) there.
 - **No Ghost Hunting:** Do not "fix" things you cannot reproduce unless the user explicitly directs you to perform a preventative refactor.
 - **No Hardcoded Secrets:** Verify that no debug tokens or credentials were accidentally left in the code or tests.
 - **Log Everything:** Keep reproduction attempts, command output, and failure logs as files **under the same resolved `plans/` directory** (or append clearly labeled sections inside `INVESTIGATION-[TASK-ID].md`)—not in tracked plugin code unless the user asks.

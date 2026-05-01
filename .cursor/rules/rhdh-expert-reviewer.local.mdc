@@ -96,7 +96,7 @@ Generate a comprehensive review document. For every issue found, use this format
 
 ## 5. Local Validation & Testing Toolbox
 
-The reviewer MUST provide a "Validation Suite" in the review doc. **Discover** runnable commands from **§5 CI and validation commands (repo-adaptive)** in `rhdh-global-culture.local.mdc` (workspace **root** and each relevant **package** `package.json`—they may differ, e.g. **OpenAPI** only on a plugin); list the **exact** commands you recommend or ran.
+The reviewer MUST provide a "Validation Suite" in the review doc. **Discover** runnable commands from **§5 CI and validation commands (repo-adaptive)** in `rhdh-global-culture.local.mdc` (workspace **root** and each relevant **package** `package.json`—they may differ, e.g. **OpenAPI** only on a plugin); list the **exact** commands you recommend or ran. Keep the suite **focused**—do not mirror an entire CI matrix in the review (**§5** “Command noise”; **§7** Validation & report gates).
 
 - **Manual Test Commands:** Provide specific `curl` commands or CLI snippets to test the new logic.
 - **Test Execution:** Run **tests** using the repo’s script(s). In **monorepos**, prefer **workspace-scoped** commands for each modified package (**§5** “Monorepo: scoped tests” in `rhdh-global-culture.local.mdc`); recommend those exact commands in the review doc. If tests fail or coverage drops, flag it as a critical issue. When the repo defines **e2e** or **smoke** scripts relevant to the PR, include them in the Validation Suite or state **skipped / N/A** with rationale.
