@@ -124,6 +124,7 @@ Write rule-generated artifacts next to the **`context/`** directory you are usin
 ### Open source and contribution etiquette (human-centered)
 
 - Read and follow the target repository’s **CONTRIBUTING** guide (and code-review norms): **minimal** diff, no unrelated formatting churn, link **tracking issues** when the project requires it.
+- **Developer documentation:** When changes affect **how contributors set up, run, or test** the plugin (**backend** vs **UI**, harnesses), update **`CONTRIBUTING`**, **`DEVELOPING.md`**, or **plugin-local** development docs as the repository defines—so maintainers and external contributors stay unblocked.
 - **Opening or submitting** the pull/merge request on the host platform is a **human** step; these rules do not add an agent workflow step for that.
 - **Optional `plans/` artifact:** When it helps the author, add **`plans/PR-DESCRIPTION-[TASK-ID].md`** next to the task’s other artifacts—**suggested title**, **body** (problem summary, approach, how you tested, risks, rollout notes), and any **checklist** lines that match the repo’s PR template—so the human can **copy-paste** when creating the PR manually. Reuse the same **`[TASK-ID]`** as `PLAN-*` / `INVESTIGATION-*` when applicable.
 
