@@ -33,6 +33,8 @@ alwaysApply: true
 - **Native Mocking:** Use `mockServices` from `@backstage/backend-test-utils`.
 - **Naming:** Follow the plugin's existing naming convention for test files (usually `*.test.ts` or `*.spec.ts`).
 - **Cleanliness:** Do not leave `console.log` statements. Use the injected `LoggerService`.
+- **Operational logging (backend):** Prefer **structured** logs via **`LoggerService`**; do **not** log full **HTTP request bodies** or other broad sensitive payloads by default—use fields operators need for triage and **correlation** (request/trace identifiers, plugin context) within policy.
+- **Audit vs operational logs:** When the product distinguishes **security or compliance audit** from routine **operational** logging, keep audit events **structured** and **separate** from debug/info noise unless the repo’s standard explicitly merges them; never log secrets or tokens (**§1**).
 
 ## 5. CI and validation commands (repo-adaptive)
 
