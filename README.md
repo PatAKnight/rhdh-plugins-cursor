@@ -41,7 +41,7 @@ Rules expect a predictable **pair of sibling folders** so agents can find inputs
 ```text
 <agent-root>/
   context/     # what you create: Jira exports, briefs, repro notes
-  plans/       # what agents create: PLAN-*, INVESTIGATION-*, REVIEW-*, TEST-PLAN-*, UPGRADE-REPORT-*, optional PR-DESCRIPTION-* (paste-ready title/body for manual PR), optional log snippets
+  plans/       # what agents create: REFINEMENT-*, PLAN-*, INVESTIGATION-*, REVIEW-*, TEST-PLAN-*, UPGRADE-REPORT-*, optional PR-DESCRIPTION-* (paste-ready title/body for manual PR), optional log snippets
 ```
 
 **`<agent-root>`** is either:
@@ -161,6 +161,7 @@ These are illustrative prompts; adapt paths and keys to your plugin and ticket.
 | Rule                  | When to use it                                             | Example                                                                                                                                                                                                                                          |
 | --------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Global culture**    | Any TS/Backstage work in scope of the rule’s globs         | No extra step—it applies in the background. You can still say: “Follow RHDH standards: no `any`, Backstage new backend system, `mockServices` in tests.”                                                                                         |
+| **Feature refinement** | Epic or scope unclear; placement (plugin vs upstream) unknown | **@** context file; **`plans/REFINEMENT-RHIDP-567.md`** with gap analysis, **`### Compliance & contracts (early)`**, placement, epic drafts—**stop before `PLAN-*`** unless you already have a signed-off spec.                                  |
 | **Feature architect** | New capability, multi-file change, need a phased plan      | **@** `.cursor/context/rhidp-567.txt` _or_ **@** `~/work/…/my-plugin/context/rhidp-567.txt`; discovery, then **`plans/PLAN-RHIDP-567.md`** (`.cursor/plans/` or `…/my-plugin/plans/` respectively). **Stop for approval before implementation.** |
 | **Bug detective**     | Reported defect; need repro and evidence before a fix      | **@** **`context/`** bug file; workflow writes **`plans/INVESTIGATION-…`**, failing test first—**no fix until the test fails for the right reason.** When a fix cannot merge immediately, document **`### Workarounds (operational)`** for consumers.                                                                                             |
 | **Expert reviewer**   | PR or branch ready for a hard pass                         | Review `plugins/foo-backend/` against **@** `…/context/rhidp-567.txt`; produce **`plans/REVIEW-RHIDP-567.md`** next to that `context/`.                                                                                                          |
@@ -171,7 +172,7 @@ These are illustrative prompts; adapt paths and keys to your plugin and ticket.
 
 ### Picking which rules apply
 
-`rhdh-global-culture.local.mdc` is the baseline (**alwaysApply**). Other rules activate when you work in matching files (per `globs`) or when your prompt makes it obvious you want that workflow; after GitHub/GitLab import, they are available without copying files into the repo.
+`rhdh-global-culture.local.mdc` is the baseline (**alwaysApply**). Other rules activate when you work in matching files (per `globs`) or when your prompt names the workflow (see [Golden prompts](#golden-prompts-copy-paste-starters)); **`rhdh-feature-refinement`** is optional and **manual** (`alwaysApply: false`, no broad globs)—invoke it explicitly when scope is fuzzy. After GitHub/GitLab import, rules are available without copying files into the repo.
 
 ### Ignoring `.cursor/` so nothing sensitive is committed
 
@@ -248,4 +249,4 @@ Write plans/UPGRADE-REPORT-B.md: changelog trace, breaking changes vs our integr
 
 ## Contributing
 
-When you refine a rule, update its `description` in frontmatter if behavior changes. Extend the **example** context files when a new field or workflow would help the team (keep examples generic and non-secret).
+When you refine a rule, update its `description` in frontmatter if behavior changes. If you **add or rename** a rule file, refresh this README’s **Rules** table, [Examples](#examples-how-to-use-these-rules-in-practice) table, and [Golden prompts](#golden-prompts-copy-paste-starters) so the catalog stays one source of truth. Extend the **example** context files when a new field or workflow would help the team (keep examples generic and non-secret).
