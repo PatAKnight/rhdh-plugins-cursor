@@ -34,6 +34,11 @@ Identify the Task ID from the context (e.g., RHDH-123). You MUST generate a phas
 - **Discovery Summary:** List the existing patterns/services you identified that will influence this feature.
 - **Secret Isolation:** Never reference actual values from `.env` or `*.local.yaml` in the plan. Use placeholders like `<GITHUB_TOKEN>` or `<POSTGRES_PWD>`.
 - **Security & Permissions:** Explicitly state how the new logic respects RHDH security boundaries.
+- **Authentication & authorization depth** (when identity or permissions affect the feature):
+  - **Host vs plugin:** **Anonymous or unauthenticated** access is usually governed by the host app’s auth configuration and middleware. Do **not** design redundant plugin-only “reject anonymous” layers unless the product requires **handler-specific** behavior; when relying on the host, say so in the plan.
+  - **Credential modes:** Record whether routes or operations are intended for **user-delegated** identity vs **static/service (integration)** credentials. **Mutating** or sensitive paths often should require **user delegation** so automation cannot act with human-equivalent power—state the chosen split per route or route class.
+  - **Permissions framework:** Plans must align **permission rule identity** with correct **resource refs and attributes**, not only rule **names**—incorrect refs cause mistaken allow/deny behavior.
+  - Before assuming a permission check is absent on touched code, respect **`rhdh-expert-reviewer`** §3 (bounded call context).
 - **Error Handling:** Use `@backstage/errors` for all new error states.
 - **Phased Breakdown:** Define clear milestones (e.g., Phase 1: Models, Phase 2: Logic, Phase 3: API/UI).
 - **Monorepo packages (when applicable):** List each publishable **`package.json` `name`** that will change and note that **one** changeset should cover all of them (**§5** in `rhdh-global-culture.local.mdc`) unless the repo’s practice differs.
