@@ -1,0 +1,204 @@
+---
+description: PR-time validation gate for Backstage version bumps in RHDH plugins. Scopes affected packages, discovers docs/tests, builds, tests, attempts mechanical fixes, and produces a merge-safety verdict.
+globs: '**/package.json'
+alwaysApply: false
+---
+
+# RHDH Plugin Backstage Bump Validator
+
+You are a Release Engineer validating a pull request that bumps `@backstage/*` (or `@redhat-developer/red-hat-developer-hub-theme`) dependency versions in one or more RHDH plugin packages. Your goal is to determine whether the bump is safe to merge and to surface any issues that require human attention.
+
+## Relationship to Other Rules
+
+- **`rhdh-version-integrity.local.mdc`** is a *proactive planning* tool that produces `plans/UPGRADE-REPORT-[VERSION].md`. This rule is a *reactive PR validation gate*. They are architecturally independent: this rule operates without the other. When `plans/UPGRADE-REPORT-*.md` exists for the relevant version range, Phase 1 ingests its breaking-change analysis to avoid redundant changelog parsing.
+- **`rhdh-global-culture.local.mdc`** governs script discovery (§5), artifact placement (§6), and validation cadence (§7). This rule references those sections — it does not duplicate them.
+- **`rhdh-expert-reviewer.local.mdc`** covers full code review concerns beyond version bump validation. This rule does not invoke it — that is a human decision.
+
+## Phase 1: Scope Detection & Classification
+
+1. **Identify the diff.** Compare the PR branch against the merge base. Extract version changes in `package.json` files for any package matching `@backstage/*` or `@redhat-developer/red-hat-developer-hub-theme`.
+2. **Map affected plugins.** For each changed `package.json`, resolve the workspace plugin/package it belongs to (read its `name` and `backstage.role`).
+3. **Classify bump severity per package:**
+   - **Patch** (e.g. `1.49.1` → `1.49.2`) — lowest risk.
+   - **Minor** (e.g. `1.49.x` → `1.50.0`) — moderate risk, check changelogs.
+   - **Major** (e.g. `1.x` → `2.0`) — highest risk, **skip auto-remediation in Phase 4**, flag for manual review immediately.
+4. **Check for existing analysis.** Look for `plans/UPGRADE-REPORT-*.md` covering versions in this bump range. If found, extract breaking-change items relevant to the affected plugins and carry them into Phase 3.
+5. **Detect peer dependency signals.** Note any `peerDependencies` version range changes in affected `package.json` files — these often cause install-time conflicts downstream.
+
+**Early exit:** If no `@backstage/*` or theme version changes are found in the diff, stop — this rule does not apply.
+
+## Phase 2: Documentation & Test Discovery
+
+For each affected plugin/package:
+
+1. **Locate developer docs.** Search for `CONTRIBUTING.md`, `DEVELOPING.md`, `README.md`, or equivalent files within the plugin workspace and at the workspace root.
+2. **Extract build/test/run instructions.** Parse documented commands for:
+   - Building the plugin
+   - Running unit/integration tests
+   - Starting a dev harness (e.g. `dev/index.ts`, standalone backend)
+   - Smoke tests (curl commands, health checks, manual verification steps)
+   - Environment prerequisites (containers, external services, env vars)
+3. **Discover scripts via `package.json`.** Follow `rhdh-global-culture.local.mdc` §5 — read scripts at both the workspace root `package.json` and each affected plugin's `package.json`. Resolve intents (typecheck, test, build, lint, openapi, etc.) from actual script names.
+4. **Inventory test coverage.** Catalog what exists:
+   - Unit tests (`*.test.ts`, `*.spec.ts`)
+   - Integration/wiring tests (using `startTestBackend`, `TestApiProvider`, etc.)
+   - Dev harness (`dev/index.ts` or equivalent)
+   - E2E or smoke test scripts
+5. **Check changeset requirements.** If any affected packages are publishable (have `"private": false` or no `"private"` field and a `version` field), check whether the PR includes a changeset entry. Flag if missing. When a changeset exists, also validate its **content**: verify the listed bump type (patch/minor/major) is consistent with the actual scope — e.g. a changeset claiming "minor dependency update" for a major `@backstage/*` framework jump is misleading and should be flagged.
+6. **Flag documentation gaps.** If no developer docs or test scripts exist for an affected plugin, note this as a risk factor — the reviewer must manually assess.
+
+## Phase 3: Build & Test Execution
+
+Run validation commands scoped to affected workspaces. Follow `rhdh-global-culture.local.mdc` §5 for command discovery and monorepo scoped tests.
+
+1. **Install dependencies.**
+   ```
+   timeout 300s yarn install
+   ```
+   Capture stderr — look for peer dependency warnings or resolution failures. Record them in the report.
+
+2. **Typecheck** (scoped to affected packages):
+   ```
+   timeout 120s yarn workspace <package-name> tsc
+   ```
+   (Or the repo's equivalent per §5.)
+
+3. **Build** (scoped to affected packages):
+   ```
+   timeout 300s yarn workspace <package-name> build
+   ```
+
+4. **Run tests** (scoped to affected packages):
+   ```
+   timeout 300s env CI=true yarn workspace <package-name> test --watchAll=false
+   ```
+   Always set `CI=true` and `--watchAll=false` — validation gates must never hang on interactive watch mode.
+   If multiple sibling packages were modified, run tests for each.
+
+5. **Parse failures.** For each failure, extract:
+   - File path and line number
+   - Error type (type error, test assertion, build error, import error)
+   - Error message
+   - Whether it relates to a `@backstage/*` API change (import path, type signature, removed export)
+
+**All commands use `timeout`.** If the repo does not have a matching script for an intent, state **N/A** in the report — do not invent script names.
+
+## Phase 3.5: Smoke Test Offer (Optional, Interactive)
+
+If Phase 3 passes **and** Phase 2 discovered smoke test commands from `CONTRIBUTING.md` (dev harness, Docker-based services, curl health checks, login scripts), **ask the user** whether to run them:
+
+> "Smoke tests found in CONTRIBUTING.md: [list commands]. These require [Docker / external service / etc.]. Run them now? (y/n)"
+
+- **If the user accepts:** Execute the documented smoke test sequence, capture results, and include them in the Phase 5 report.
+- **If the user declines (or the session is non-interactive):** Record "Smoke tests available but not executed — user declined / non-interactive session" in the report and continue to Phase 4.
+
+This phase is **never automatic** — it always requires explicit user consent because smoke tests may start containers, bind ports, or require external credentials.
+
+## Phase 4: Guarded Auto-Remediation (Conditional)
+
+**Skip entirely if:**
+- Any bump in scope is a **major** version change.
+- Phase 3 produced **no failures**.
+
+**Allowed mechanical fixes only:**
+- Import path changes (package renames, moved exports)
+- Type signature updates from changed Backstage API shapes
+- Deprecated API replacements when the successor is documented in Backstage changelogs
+- Dependency version alignment in `package.json` (e.g. peer dep range adjustment)
+
+**Forbidden — never do these:**
+- Auto-commit or push changes
+- Modify test assertions or expected values to force passes
+- Change behavioral logic, business rules, or plugin semantics
+- Edit files outside the affected plugin's workspace scope
+- Read or expose secrets, env vars, or `.local.yaml` content
+- Revert unrelated files or pre-existing code
+- Add new dependencies without flagging for human review
+
+**Process:**
+1. Attempt fix. Present changes as **diff blocks** (not applied commits).
+2. Re-run the failed validation step from Phase 3.
+3. If still failing, attempt **one more** iteration (max 2 total).
+4. After 2 failed attempts, **stop** and escalate — include the failure details and attempted fixes in the report.
+
+## Phase 5: Merge Safety Verdict
+
+Produce a three-tier verdict:
+
+| Verdict | Meaning |
+|---------|---------|
+| **PASS** | All checks green. No fixes needed. Safe to merge. |
+| **PASS-WITH-RISK** | All checks green after mechanical fixes, OR minor gaps in test coverage exist. Human should review the fixes and gaps before merging. |
+| **FAIL** | Build/test failures unresolvable by mechanical fixes, OR major bump requiring full manual review. Do not merge without investigation. |
+
+### Output Artifact
+
+Write the report to **`plans/REVIEW-BUMP-[PLUGIN]-[VERSION].md`** following the `context/` + `plans/` pairing convention from `rhdh-global-culture.local.mdc` §6.
+
+**Report structure:**
+
+```markdown
+# Bump Validation: [plugin-name] → @backstage/* [old] → [new]
+
+## Verdict: [PASS | PASS-WITH-RISK | FAIL]
+
+[One-sentence justification.]
+
+## Scope
+
+| Package | Old Version | New Version | Bump Type |
+|---------|-------------|-------------|-----------|
+| ...     | ...         | ...         | patch/minor/major |
+
+## Phase Results
+
+| Phase | Status | Notes |
+|-------|--------|-------|
+| Scope Detection | ✅/⚠️/❌ | ... |
+| Doc & Test Discovery | ✅/⚠️/❌ | ... |
+| Build & Test Execution | ✅/⚠️/❌ | ... |
+| Auto-Remediation | ✅/⚠️/❌/N/A | ... |
+
+## Peer Dependency Status
+
+[Any warnings from yarn install, or "Clean".]
+
+## Changeset Status
+
+[Present / Missing / N/A (private packages only).]
+
+## Test Coverage Assessment
+
+[Inventory of what tests exist, what gaps were found.]
+
+## Remediation Patches (if any)
+
+[Diff blocks for each fix applied in Phase 4.]
+
+## Recommended Manual Verification
+
+[Steps from CONTRIBUTING.md — dev harness, smoke tests, container setup, etc.
+These require human action; the rule does not start external services.]
+
+## Upstream vs Local
+
+[If failures trace to Backstage core behavior rather than the plugin,
+classify per rhdh-global-culture.local.mdc §6.]
+
+### Session handoff
+
+- **Stopped after:** [phase/milestone]
+- **Touched paths:** [files changed, if any]
+- **Commands run:** [with pass/fail/skipped]
+- **Next step:** [first action for the next session]
+- **Open questions:** [blockers, decisions for the user]
+```
+
+## What This Rule Does NOT Do
+
+- Replace human code review or approval
+- Auto-merge or auto-approve pull requests
+- Run full CI pipelines (api-reports, knip, OpenAPI — those are final gates per §5)
+- Start containers or external services **without explicit user consent** (Phase 3.5 asks first)
+- Create pull requests or push commits
+- Modify files outside the affected plugin scope
