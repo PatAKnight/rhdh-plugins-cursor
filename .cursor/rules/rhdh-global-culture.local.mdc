@@ -105,7 +105,7 @@ Write rule-generated artifacts next to the **`context/`** directory you are usin
 ```text
 <agent-root>/
   context/          # issue exports, briefs (optional if only @-mentioned files)
-  plans/            # REFINEMENT-*, PLAN-*, INVESTIGATION-*, REVIEW-*, TEST-PLAN-*, UPGRADE-REPORT-*, optional PR-DESCRIPTION-*, plus logs / scratch .txt next to those
+  plans/            # REFINEMENT-*, PLAN-*, INVESTIGATION-*, REVIEW-*, REVIEW-BUMP-*, TEST-PLAN-*, UPGRADE-REPORT-*, optional PR-DESCRIPTION-*, plus logs / scratch .txt next to those
 ```
 
 **Resolve `<agent-root>` and `plans/`:**
@@ -157,16 +157,18 @@ Workflow rules apply this during investigation and before cross-boundary refacto
   - `rhdh-feature-architect.local.mdc` (for new work)
   - `rhdh-bug-detective.local.mdc` (for fixes)
   - `rhdh-expert-reviewer.local.mdc` (for audits)
+  - `rhdh-validate-plugin-backstage-bump.local.mdc` (PR-time validation gate for Backstage version bumps)
+  - `rhdh-version-integrity.local.mdc` (proactive upgrade planning and test coverage audit)
 
 ### Cross-rule consistency (investigation, planning, review)
 
 - **Large diffs / branches:** **`rhdh-bug-detective`** SHOULD **ask for scope** (paths, commit range or SHAs, phase, or package) when the regression surface is unclear or the branch is huge—use the same **merge-base / scoped diff** discipline as **`rhdh-expert-reviewer.local.mdc`** (**Review Scope & Git Hygiene**) instead of treating the entire branch as “the bug.”
 - **“Handled elsewhere”:** **`rhdh-bug-detective`** **whole-picture** audits and **`rhdh-expert-reviewer`** **bounded call-context** review share one rule of thumb: **verify whether** permission, validation, audit, or identity behavior lives in **middleware**, **router wrappers**, or **shared helpers** before concluding it is **missing** or that a flaw is exploitable end-to-end.
-- **Upstream vs local:** **`plans/`** artifacts (**`REFINEMENT-*`**, **`INVESTIGATION-*`**, **`REVIEW-*`**, **`PLAN-*`**, **`UPGRADE-REPORT-*`**) MUST use the same **`### Upstream vs local`** pattern from **§6** when evidence points to **Backstage core** or another package—avoid contradictory guidance (e.g. “fix here” vs “escalate upstream”) without reconciling classification.
+- **Upstream vs local:** **`plans/`** artifacts (**`REFINEMENT-*`**, **`INVESTIGATION-*`**, **`REVIEW-*`**, **`REVIEW-BUMP-*`**, **`PLAN-*`**, **`UPGRADE-REPORT-*`**) MUST use the same **`### Upstream vs local`** pattern from **§6** when evidence points to **Backstage core** or another package—avoid contradictory guidance (e.g. “fix here” vs “escalate upstream”) without reconciling classification.
 
 ### Validation & report gates
 
-- **Canonical §5:** **`rhdh-feature-architect`**, **`rhdh-bug-detective`**, **`rhdh-expert-reviewer`**, and **`rhdh-version-integrity`** MUST stay aligned with **§5** above for: **repo-adaptive** script discovery (root **and** touched **`package.json`**); **short** per-phase loops (**tests**, **typecheck**, **lint/format**) vs **single final gate** for **api-report**, **knip**, and **OpenAPI**/codegen (**once** per completed implementation or bump validation batch, unless the user explicitly asks mid-flight); **OpenAPI**/codegen **only** when HTTP routes, specs, schema sources, or codegen inputs **actually changed**—otherwise **skip** and note why in **`plans/`**; **stale reports—do not revert** regenerated outputs just to tidy a PR; and **command noise** (mention **only** commands you ran or recommend—avoid repeating full CI inventories every reply).
+- **Canonical §5:** **`rhdh-feature-architect`**, **`rhdh-bug-detective`**, **`rhdh-expert-reviewer`**, **`rhdh-version-integrity`**, and **`rhdh-validate-plugin-backstage-bump`** MUST stay aligned with **§5** above for: **repo-adaptive** script discovery (root **and** touched **`package.json`**); **short** per-phase loops (**tests**, **typecheck**, **lint/format**) vs **single final gate** for **api-report**, **knip**, and **OpenAPI**/codegen (**once** per completed implementation or bump validation batch, unless the user explicitly asks mid-flight); **OpenAPI**/codegen **only** when HTTP routes, specs, schema sources, or codegen inputs **actually changed**—otherwise **skip** and note why in **`plans/`**; **stale reports—do not revert** regenerated outputs just to tidy a PR; and **command noise** (mention **only** commands you ran or recommend—avoid repeating full CI inventories every reply).
 
 ## 8. MCP & Tool Usage
 
