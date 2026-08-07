@@ -1,6 +1,6 @@
 # rhdh-plugins-cursor
 
-Cursor **rules** and **example context** for the RHDH Plugins team. Use them in a Backstage plugin repo so agents follow the same workflows for bugs, features, reviews, tests, and version bumps.
+Cursor **rules**, **skills**, and **example context** for the RHDH Plugins team. Use them in a Backstage plugin repo so agents follow the same workflows for bugs, features, reviews, tests, and version bumps.
 
 **Team practice:** [Golden copy-paste prompts](#golden-prompts-copy-paste-starters) and [rule maintenance cadence](#rule-maintenance-cadence) live under [Team practice (golden prompts and rule maintenance)](#team-practice-golden-prompts-and-rule-maintenance).
 
@@ -19,6 +19,20 @@ Cursor **rules** and **example context** for the RHDH Plugins team. Use them in 
 | `rhdh-version-integrity.local.mdc`  | Backstage bumps: changelog trace, breaking-change match, `UPGRADE-REPORT-[VERSION].md`, trust in existing tests.                                                                                                                                                                                                                                                                |
 
 Rule files use `.mdc` frontmatter (`description`, `globs`, `alwaysApply`) so Cursor can scope them to the right files.
+
+### Skills (`.cursor/skills/`)
+
+| File                                 | Purpose                                                                                                                                 |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `backstage-version-bump-review.md` | Read-only merge-confidence review for automated `version:bump` PRs in [backstage/community-plugins](https://github.com/backstage/community-plugins). |
+
+**What it does:** Pulls PR metadata and CI via `gh`, confirms the diff is bump-only, scores plugin test signals (especially `startTestBackend` + assertions for backend workspaces), and summarizes only the Backstage changelog sections that hit the workspace’s direct `@backstage/*` deps. Outputs a short confidence rating (High / Medium / Low / Blocked) and whether manual smoke is warranted.
+
+**What it does not do:** Edit code, commit, push, comment on the PR, check out the branch, run `yarn install` / local tests, or walk the full workspace source tree. CI already covers install/build/test failures.
+
+**How to use:** Paste a community-plugins bump PR URL (or ask to review a `version:bump` PR) and invoke the skill—e.g. “Review this version bump with the backstage-version-bump-review skill: `https://github.com/backstage/community-plugins/pull/9965`.” Requires `gh` auth for that repo.
+
+This is complementary to **`rhdh-version-integrity`**: that rule plans/executes a bump in *your* workspace (`UPGRADE-REPORT-*`); this skill triages *upstream bot* bump PRs for merge confidence.
 
 ### CI scripts (repo-adaptive)
 
@@ -241,6 +255,14 @@ Use the RHDH version integrity workflow. We are bumping Backstage from A to B in
 Write plans/UPGRADE-REPORT-B.md: changelog trace, breaking changes vs our integration surface, test trustability, and scoped test commands.
 ```
 
+**Community-plugins version-bump review (skill)**
+
+```text
+Use the backstage-version-bump-review skill on https://github.com/backstage/community-plugins/pull/9965
+
+Read-only: CI + bump scope + test signals + changelog impact on direct deps. No code changes or PR comments.
+```
+
 ### Rule maintenance cadence
 
 - **After a major Backstage or RHDH release** your team actually ships, do a short **rule retro** while memory is fresh: did any workflow in these rules assume scripts or APIs that no longer match your repos? Capture gaps in standup or a doc, then update the relevant `.mdc` (and **`description`** frontmatter when behavior changes).
@@ -249,4 +271,4 @@ Write plans/UPGRADE-REPORT-B.md: changelog trace, breaking changes vs our integr
 
 ## Contributing
 
-When you refine a rule, update its `description` in frontmatter if behavior changes. If you **add or rename** a rule file, refresh this README’s **Rules** table, [Examples](#examples-how-to-use-these-rules-in-practice) table, and [Golden prompts](#golden-prompts-copy-paste-starters) so the catalog stays one source of truth. Extend the **example** context files when a new field or workflow would help the team (keep examples generic and non-secret).
+When you refine a rule, update its `description` in frontmatter if behavior changes. If you **add or rename** a rule or skill file, refresh this README’s **Rules** / **Skills** tables, [Examples](#examples-how-to-use-these-rules-in-practice) table, and [Golden prompts](#golden-prompts-copy-paste-starters) so the catalog stays one source of truth. Extend the **example** context files when a new field or workflow would help the team (keep examples generic and non-secret).
